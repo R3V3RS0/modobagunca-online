@@ -37,6 +37,10 @@ SALAS: dict[str, "Sala"] = {}
 
 ALFABETO = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"  # sem I/O/0/1 (confunde na leitura)
 
+# campos de estado que nunca saem do aparelho do apresentador
+ESCONDIDOS = ("currentWord", "currentHint", "usedWords", "wordRevealed")
+ESCONDIDOS_CONCEPT = ("word", "hint", "usedWords", "lastPoints")
+
 
 # --------------------------------------------------------------------- helpers
 def ips_locais() -> list[str]:
@@ -69,6 +73,22 @@ def novo_codigo() -> str:
         codigo = "".join(random.choice(ALFABETO) for _ in range(5))
         if codigo not in SALAS:
             return codigo
+
+
+def sem_palavra_secreta(estado):
+    """Tira do estado tudo que não pode sair do aparelho do apresentador.
+
+    O apresentador é o único que conhece a palavra da rodada; a TV, o espectador e o
+    jogador recebem o tabuleiro (equipes, placar, categoria), nunca a resposta.
+    """
+    if not isinstance(estado, dict):
+        return estado
+    limpo = {k: v for k, v in estado.items() if k not in ESCONDIDOS}
+    conceito = limpo.get("concept")
+    if isinstance(conceito, dict):
+        limpo["concept"] = {k: v for k, v in conceito.items() if k not in ESCONDIDOS_CONCEPT}
+        limpo["concept"]["category"] = None
+    return limpo
 
 
 def qr_data_uri(texto: str) -> str:
@@ -163,7 +183,7 @@ class Sala:
         if cli.papel == "presenter" and (self.apresentador is None or self.apresentador not in self.clientes):
             self.apresentador = cli.id
 
-        url = f"{self.base_url}?sala={self.codigo}"
+        url = f"{self.base_url}?room={self.codigo}&role=spectator"
         await cli.enviar(
             {
                 "type": "created" if cli.papel == "presenter" else "joined",
@@ -252,7 +272,7 @@ async def ws_handler(request: web.Request) -> web.WebSocketResponse:
             if tipo == "state":
                 if cli.id != sala.apresentador:
                     continue
-                sala.estado = dados.get("state")
+                sala.estado = sem_palavra_secreta(dados.get("state"))
                 sala.config = dados.get("config")
                 sala.revisao = int(dados.get("revision") or 0)
                 for outro in list(sala.clientes.values()):
@@ -295,99 +315,4 @@ async def ws_handler(request: web.Request) -> web.WebSocketResponse:
                             {
                                 "type": "tel-submit",
                                 "playerId": dados.get("playerId"),
-                                "image": dados.get("image"),
-                                "text": dados.get("text"),
-                            }
-                        )
-                continue
-
-            if tipo == "pato-state":
-                sala.pato = dados.get("pato")
-                for outro in list(sala.clientes.values()):
-                    if outro.id != cli.id:
-                        await outro.enviar({"type": "pato-state", "pato": sala.pato})
-                continue
-
-            if tipo == "reaction":
-                for outro in list(sala.clientes.values()):
-                    if outro.id != cli.id:
-                        await outro.enviar(
-                            {"type": "reaction", "emoji": dados.get("emoji", "👏"), "from": cli.id}
-                        )
-                continue
-
-            if tipo == "signal":
-                destino = dados.get("to")
-                alvo = sala.clientes.get(str(destino))
-                if alvo:
-                    await alvo.enviar({"type": "signal", "from": cli.id, "data": dados.get("data")})
-                continue
-
-    finally:
-        if sala is not None:
-            await sala.sair(cli)
-    return ws
-
-
-# --------------------------------------------------------------------- http
-async def index(request: web.Request) -> web.StreamResponse:
-    return web.FileResponse(RAIZ / "index.html", headers={"Cache-Control": "no-cache"})
-
-
-async def ws_config(request: web.Request) -> web.Response:
-    """Sinaliza ao app que esta origem tem servidor de salas (liga o botão online)."""
-    return web.json_response({"online": True}, headers={"Cache-Control": "no-store"})
-
-
-async def sw_sem_cache(request: web.Request) -> web.StreamResponse:
-    return web.FileResponse(RAIZ / "sw.js", headers={"Cache-Control": "no-cache"})
-
-
-def criar_app() -> web.Application:
-    app = web.Application()
-    app.router.add_get("/", index)
-    app.router.add_get("/ws", ws_handler)
-    app.router.add_get("/ws-config.json", ws_config)
-    app.router.add_get("/sw.js", sw_sem_cache)
-
-    async def estatico(request: web.Request) -> web.StreamResponse:
-        nome = request.match_info["caminho"]
-        alvo = (RAIZ / nome).resolve()
-        if not str(alvo).startswith(str(RAIZ)) or not alvo.is_file():
-            raise web.HTTPNotFound()
-        if alvo.suffix in {".png", ".webp", ".jpg", ".gif", ".woff2"}:
-            return web.FileResponse(alvo, headers={"Cache-Control": "public, max-age=86400"})
-        return web.FileResponse(alvo, headers={"Cache-Control": "no-cache"})
-
-    app.router.add_get("/{caminho:.+}", estatico)
-    return app
-
-
-def anuncia() -> None:
-    """Mostra os endereços e um QR para os outros celulares escanearem."""
-    print("=" * 58)
-    print("  MODO BAGUNÇA — servidor de salas")
-    print("=" * 58)
-    print(f"  neste aparelho : http://localhost:{PORTA}/index.html")
-    for ip in ips_locais():
-        print(f"  outros celulares: http://{ip}:{PORTA}/index.html")
-    print()
-    print("  mesma rede Wi-Fi (ou conecte os outros no seu roteamento/AP).")
-    print("  Deixe esta janela aberta durante a partida.")
-    print()
-    try:
-        import qrcode
-
-        q = qrcode.QRCode(border=1)
-        q.add_data(BASE_URL)
-        q.make(fit=True)
-        q.print_ascii(invert=True)
-        print(f"  QR acima = {BASE_URL}")
-    except Exception:
-        pass
-    print("=" * 58)
-
-
-if __name__ == "__main__":
-    anuncia()
-    web.run_app(criar_app(), host="0.0.0.0", port=PORTA, print=None)
+                                
