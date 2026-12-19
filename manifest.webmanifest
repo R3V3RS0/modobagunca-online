@@ -1,0 +1,13 @@
+{
+  "name": "Modo Bagunça",
+  "short_name": "Bagunça",
+  "description": "Jogos de festa: Imagem e Ação, Conceito, Tele-Rabisco, Nem a Pato e Pato Espião.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#1c1942",
+  "theme_color": "#0F172A",
+  "icons": [
+    { "src": "/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icone-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,9 @@
+# Blueprint opcional do Render (só use se for por "New + → Blueprint").
+# No caminho manual, estas informações são digitadas na tela do Web Service.
+services:
+  - type: web
+    name: modobagunca-online
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python servidor.py $PORT
