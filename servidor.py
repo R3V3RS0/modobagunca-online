@@ -134,7 +134,7 @@ class Sala:
         self.config: dict | None = None
         self.revisao = 0
         self.pato: dict | None = None
-        self.ia: dict | None = None          # v11: tabuleiro do Imagem & Ação para a TV
+        self.ia: dict | None = None          # v12: tabuleiro do Imagem & Ação para a TV
         self.tel: dict | None = None
         self.tel_dono: str | None = None
         # --- v8: sala que não cai ---
@@ -417,7 +417,7 @@ async def ws_handler(request: web.Request) -> web.WebSocketResponse:
                 continue
 
             if tipo == "ia":
-                # v11: o celular manda o tabuleiro; a TV (papel "tv") só assiste
+                # v12: o celular manda o tabuleiro; a TV (papel "tv") só assiste
                 sala.ia = dados.get("ia")
                 for outro in list(sala.clientes.values()):
                     if outro.id != cli.id:
