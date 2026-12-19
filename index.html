@@ -593,6 +593,8 @@ body[data-view="tv"] button[data-concept-icon]{min-height:92px}
 body[data-view="tv"] button[data-concept-icon] span,
 body[data-view="tv"] button[data-concept-icon] div{font-size:15px !important}
 .mbg-v7-oculto{display:none !important}
+/* o "✕" de fechar tinha 24 px de largura; vira alvo de 44 px sem mudar o desenho */
+button.mbg-v7-fechar{min-width:44px !important;min-height:44px !important}
 
 /* ---------- v7 · tema claro também no que tem cor cravada ---------- */
 html[data-theme="light"] .mbg-hero{background:#efe9ff !important;border-color:#d3c6f5 !important}
@@ -609,7 +611,24 @@ html[data-theme="light"] .mbg-hero .mbg-v7-veu{background:rgba(255,255,255,.55) 
   border-radius:10px;background:#4f46e5;color:#fff;border:0;font-size:13px;font-weight:800;
   font-family:inherit;cursor:pointer;touch-action:manipulation}
 .mbg-v7-copiar:active{transform:scale(.97)}
+
+/* ---------- 8. pasta de feedback (guardar no site e ler depois) ---------- */
+#mbgV7Fb{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;
+  background:rgba(8,5,20,.86);padding:14px}
+#mbgV7Fb.aberto{display:flex}
+#mbgV7Fb .caixa{width:100%;max-width:560px;max-height:86vh;overflow:auto;background:#1d1440;
+  border:1px solid #3a2c6b;border-radius:18px;padding:16px;color:#e9e5ff}
+#mbgV7Fb h3{margin:0 0 4px;font-size:17px}
+#mbgV7Fb .sub{color:#b4a9e0;font-size:12.5px;margin:0 0 12px}
+#mbgV7Fb .linha{border:1px solid #3a2c6b;border-radius:12px;padding:10px;margin:8px 0;background:#150f33}
+#mbgV7Fb .meta{color:#8b7fc0;font-size:11.5px;margin-bottom:4px}
+#mbgV7Fb .acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#mbgV7Fb button{border:1px solid #57449c;background:#241a52;color:#e9e5ff;border-radius:10px;
+  padding:10px 12px;font-size:13px;font-weight:800;min-height:44px}
+#mbgV7Fb button.principal{background:#4f46e5;border-color:#6366f1}
+#mbgV7Fb .vazio{color:#b4a9e0;font-size:13px;padding:10px 0}
 </style>
+<meta name="mbg-versao" content="nuvem-dfda9a49e9">
 </head>
 <body class="min-h-screen flex flex-col text-slate-100 selection:bg-indigo-500 selection:text-white" data-untimed="false" data-view="single">
 <noscript><div class="mx-auto max-w-5xl px-4 py-3 text-sm font-bold text-amber-200 bg-amber-950/60 border border-amber-500/40 rounded-xl">Ative o JavaScript para jogar Modo Bagunça.</div></noscript>
@@ -2825,6 +2844,9 @@ return sync(),r},api.__contadorPatched=!0}}catch(e){}}()
       lista.push({ q: new Date().toISOString(), t: tipo, m: String(msg == null ? "" : msg).slice(0, 300) });
       while (lista.length > 20) lista.shift();
       localStorage.setItem(DIAG_CHAVE, JSON.stringify(lista));
+      /* o contador do botão acompanha na hora — antes ficava parado enquanto o modal estava aberto */
+      var b = document.getElementById("mbgV7Diag");
+      if (b) b.textContent = "🧾 Copiar diagnóstico (" + lista.length + ")";
     } catch (e) { /* sem espaço: silêncio proposital */ }
   }
   function instrumenta() {
@@ -2837,17 +2859,43 @@ return sync(),r},api.__contadorPatched=!0}}catch(e){}}()
       var r = ev.reason;
       gravaDiag("promessa", (r && r.message) || r);
     });
+    procuraVersao();
     var original = console.error;
     console.error = function () {
       try { gravaDiag("console", Array.prototype.slice.call(arguments).join(" ")); } catch (e) {}
       return original.apply(console, arguments);
     };
   }
-  function textoDiag() {
-    var versao = "-";
+  /* a versão vem do build (data-mbg-versao), do <meta> da nuvem ou do nome do cache do SW */
+  var VERSAO_CACHE = "";
+  function versaoAtual() {
     try {
-      if (window.caches && document.documentElement.dataset.mbgVersao) versao = document.documentElement.dataset.mbgVersao;
+      var d = document.documentElement.getAttribute("data-mbg-versao");
+      if (d) return d;
+      var m = document.querySelector('meta[name="mbg-versao"]');
+      if (m && m.getAttribute("content")) return m.getAttribute("content");
+      if (VERSAO_CACHE) return VERSAO_CACHE;
+      var s = document.querySelector('script[src*="app.js"]');
+      if (s) {
+        var u = String(s.getAttribute("src") || "").split("?")[0];
+        if (u) return u;
+      }
     } catch (e) {}
+    return "-";
+  }
+  function procuraVersao() {
+    try {
+      if (!(window.caches && caches.keys)) return;
+      caches.keys().then(function (ks) {
+        for (var i = 0; i < ks.length; i++) {
+          if (/^mbg-/.test(ks[i])) { VERSAO_CACHE = ks[i]; return; }
+        }
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  function textoDiag() {
+    var versao = versaoAtual();
     var linhas = [
       "Modo Bagunça v7 — diagnóstico",
       "quando: " + new Date().toISOString(),
@@ -2896,6 +2944,199 @@ return sync(),r},api.__contadorPatched=!0}}catch(e){}}()
     alvo.appendChild(botao);
   }
 
+  /* ---------- 8. feedback: guardar numa pasta do site e ler depois ---------- */
+  var FB_CHAVE_LOCAL = "mbg-feedback-v1";        // onde o app guarda (não mudar)
+  var FB_ENVIADOS = "mbg-v7-fb-enviados";        // assinaturas do que já subiu
+  var FB_CHAVE_SERVIDOR = "mbg-v7-fb-chave";     // chave de leitura, digitada uma vez
+
+  function fbLocais() {
+    try { var v = JSON.parse(localStorage.getItem(FB_CHAVE_LOCAL) || "[]"); return Array.isArray(v) ? v : []; }
+    catch (e) { return []; }
+  }
+  function fbAssinatura(it) { return String((it && it.quando) || "") + "|" + String((it && it.msg) || "").slice(0, 40); }
+  function fbJaEnviados() {
+    try { var v = JSON.parse(localStorage.getItem(FB_ENVIADOS) || "[]"); return Array.isArray(v) ? v : []; }
+    catch (e) { return []; }
+  }
+  function fbMarcaEnviado(assinatura) {
+    try {
+      var l = fbJaEnviados();
+      if (l.indexOf(assinatura) === -1) l.push(assinatura);
+      while (l.length > 200) l.shift();
+      localStorage.setItem(FB_ENVIADOS, JSON.stringify(l));
+    } catch (e) {}
+  }
+  function fbDesmarca(assinatura) {
+    try {
+      var l = fbJaEnviados().filter(function (a) { return a !== assinatura; });
+      localStorage.setItem(FB_ENVIADOS, JSON.stringify(l));
+    } catch (e) {}
+  }
+  function fbTemServidor() {
+    return location.protocol === "http:" || location.protocol === "https:";
+  }
+
+  /* manda para /feedback o que ainda não subiu; sem servidor, fica só no aparelho */
+  function fbEnviaPendentes() {
+    if (!fbTemServidor() || window.__mbgFbEnviando) return;
+    var locais = fbLocais();
+    if (!locais.length) return;
+    var enviados = fbJaEnviados();
+    var fila = [];
+    for (var i = 0; i < locais.length; i++) {
+      var it = locais[i] || {};
+      var ass = fbAssinatura(it);
+      if (enviados.indexOf(ass) === -1) {
+        fila.push({ quando: it.quando || new Date().toISOString(), nota: it.nota || 0, tipo: it.tipo || "",
+                    msg: it.msg || "", nome: it.nome || "", jogo: it.jogo || "", tela: it.tela || "",
+                    versao: versaoAtual(), sala: salaAtual() || "", diag: "" });
+      }
+    }
+    if (!fila.length) return;
+    window.__mbgFbEnviando = true;
+    var resto = fila.slice();
+    var passo = function () {
+      if (!resto.length) { window.__mbgFbEnviando = false; return; }
+      var item = resto.shift();
+      var ass = fbAssinatura(item);
+      fbMarcaEnviado(ass);      // marca antes: dois cliques seguidos não sobem o mesmo feedback
+      try {
+        fetch("./feedback", { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(item) })
+          .then(function (r) { return r.json().catch(function () { return {}; }); })
+          .then(function (j) { passo(); })
+          .catch(function () { fbDesmarca(ass); window.__mbgFbEnviando = false; });
+      } catch (e) { fbDesmarca(ass); window.__mbgFbEnviando = false; }
+    };
+    passo();
+  }
+
+  function fbTexto(it) {
+    var estrelas = it.nota ? new Array(Number(it.nota) + 1).join("★") : "—";
+    return "[" + (it.quando || "?").replace("T", " ").slice(0, 16) + "] " + estrelas + " " +
+      (it.tipo || "?") + (it.nome ? " · " + it.nome : "") + "\n" + (it.msg || "") +
+      "\n(" + (it.jogo || "?") + " · " + (it.tela || "?") + ")";
+  }
+
+  function fbPainel() {
+    var alvo = document.getElementById("toolsModal");
+    if (!alvo) return;
+    if (!document.getElementById("mbgV7FbAbrir")) {
+      var b = document.createElement("button");
+      b.type = "button"; b.id = "mbgV7FbAbrir"; b.className = "mbg-v7-copiar";
+      b.textContent = "📥 Feedbacks guardados (" + fbLocais().length + ")";
+      b.addEventListener("click", function () { fbAbrePainel(); });
+      alvo.appendChild(b);
+    } else {
+      var n = fbLocais().length;
+      var rot = "📥 Feedbacks guardados (" + n + ")";
+      if (document.getElementById("mbgV7FbAbrir").textContent !== rot) document.getElementById("mbgV7FbAbrir").textContent = rot;
+    }
+    if (document.getElementById("mbgV7Fb")) {
+      var cont = document.getElementById("mbgV7FbLista");
+      if (cont && cont.dataset.q !== String(fbLocais().length)) { cont.dataset.q = String(fbLocais().length); }
+    }
+  }
+
+  function fbAbrePainel() {
+    var caixa = document.getElementById("mbgV7Fb");
+    if (!caixa) {
+      caixa = document.createElement("div");
+      caixa.id = "mbgV7Fb";
+      caixa.innerHTML = '<div class="caixa"><h3>📥 Feedbacks guardados</h3>' +
+        '<p class="sub">Ficam neste aparelho e, quando há servidor, também numa pasta do site ' +
+        '(<code>dados/feedback/</code>).</p><div id="mbgV7FbLista"></div>' +
+        '<div class="acoes">' +
+        '<button type="button" class="principal" data-fb7="copiar">Copiar tudo</button>' +
+        '<button type="button" data-fb7="json">Baixar .json</button>' +
+        '<button type="button" data-fb7="csv">Baixar .csv</button>' +
+        '<button type="button" data-fb7="servidor">Buscar do servidor</button>' +
+        '<button type="button" data-fb7="fechar">Fechar</button></div>' +
+        '<p class="sub" id="mbgV7FbNota"></p></div>';
+      document.body.appendChild(caixa);
+      caixa.addEventListener("click", function (ev) {
+        var alvoAcao = ev.target && ev.target.dataset ? ev.target.getAttribute("data-fb7") : null;
+        if (!alvoAcao) return;
+        var nota = document.getElementById("mbgV7FbNota");
+        var lista = fbLocais();
+        if (alvoAcao === "fechar") { caixa.classList.remove("aberto"); return; }
+        if (alvoAcao === "copiar") {
+          var txt = lista.map(fbTexto).join("\n\n") || "vazio";
+          try { navigator.clipboard.writeText(txt); } catch (e) {}
+          if (nota) nota.textContent = "Copiado (" + lista.length + ").";
+          return;
+        }
+        if (alvoAcao === "json" || alvoAcao === "csv") {
+          fbBaixa(alvoAcao, lista);
+          if (nota) nota.textContent = "Arquivo gerado.";
+          return;
+        }
+        if (alvoAcao === "servidor") { fbBuscaServidor(nota); return; }
+      });
+    }
+    fbPintaLista(fbLocais());
+    caixa.classList.add("aberto");
+  }
+
+  function fbPintaLista(lista) {
+    var cont = document.getElementById("mbgV7FbLista");
+    if (!cont) return;
+    if (!lista.length) { cont.innerHTML = '<p class="vazio">Nada guardado ainda.</p>'; return; }
+    var pedacos = [];
+    for (var i = lista.length - 1; i >= 0 && pedacos.length < 50; i--) {
+      var it = lista[i] || {};
+      pedacos.push('<div class="linha"><div class="meta">' +
+        String(it.quando || "?").replace("T", " ").slice(0, 16) + " · " +
+        (it.nota ? new Array(Number(it.nota) + 1).join("★") : "sem nota") + " · " +
+        (it.tipo || "?") + (it.nome ? " · " + it.nome : "") + "</div><div>" +
+        String(it.msg || "").replace(/</g, "&lt;") + "</div><div class='meta'>" +
+        (it.jogo || "?") + " · " + (it.tela || "?") + "</div></div>");
+    }
+    cont.innerHTML = pedacos.join("");
+  }
+
+  function fbBaixa(tipo, lista) {
+    var texto, nome, mime;
+    if (tipo === "json") {
+      texto = JSON.stringify(lista, null, 1); nome = "feedback-modo-bagunca.json"; mime = "application/json";
+    } else {
+      var cab = "quando,nota,tipo,nome,msg,jogo,tela\n";
+      var corpo = lista.map(function (it) {
+        var cel = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
+        return [cel(it.quando), it.nota || 0, cel(it.tipo), cel(it.nome), cel(it.msg), cel(it.jogo), cel(it.tela)].join(",");
+      }).join("\n");
+      texto = cab + corpo; nome = "feedback-modo-bagunca.csv"; mime = "text/csv";
+    }
+    try {
+      var blob = new Blob([texto], { type: mime + ";charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = nome;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    } catch (e) {}
+  }
+
+  function fbBuscaServidor(nota) {
+    try {
+      var chave = "";
+      try { chave = localStorage.getItem(FB_CHAVE_SERVIDOR) || ""; } catch (e) {}
+      if (!chave) {
+        chave = (window.prompt("Chave dos feedbacks (aparece no log do servidor e em dados/feedback/.chave):") || "").trim();
+        if (!chave) return;
+        try { localStorage.setItem(FB_CHAVE_SERVIDOR, chave); } catch (e) {}
+      }
+      if (nota) nota.textContent = "Buscando…";
+      fetch("./feedback?chave=" + encodeURIComponent(chave))
+        .then(function (r) { return r.json().catch(function () { return {}; }); })
+        .then(function (j) {
+          if (!j || !j.ok) { if (nota) nota.textContent = "Servidor respondeu: " + ((j && j.motivo) || "sem itens"); return; }
+          fbPintaLista(j.itens || []);
+          if (nota) nota.textContent = "Servidor tem " + (j.total || 0) + " feedback(s).";
+        })
+        .catch(function () { if (nota) nota.textContent = "Sem servidor por aqui — os do aparelho continuam valendo."; });
+    } catch (e) {}
+  }
+
   /* ---------- 7. voltar para a sala depois de recarregar ---------- */
   var SALA_CHAVE = "mbg-v7-sala";
   var PAPEIS = { "apresentador": "presenter", "tv": "tv", "jogador": "player", "espectador": "spectator" };
@@ -2937,8 +3178,21 @@ return sync(),r},api.__contadorPatched=!0}}catch(e){}}()
     }, 2600);
   }
 
+  function alvosDeFechar() {
+    var bs = document.querySelectorAll("button");
+    for (var i = 0; i < bs.length; i++) {
+      var b = bs[i];
+      if (b.classList.contains("mbg-v7-fechar")) continue;
+      var t = (b.textContent || "").trim();
+      if (t !== "✕" && t !== "×" && t !== "✖") continue;
+      var r = b.getBoundingClientRect();
+      if (r.width && r.width < 44) b.classList.add("mbg-v7-fechar");
+    }
+  }
+
   function roda() {
     try {
+      alvosDeFechar();
       sincronizaTema();
       modoTelao();
       atualizaSala();
@@ -2946,6 +3200,8 @@ return sync(),r},api.__contadorPatched=!0}}catch(e){}}()
       titulosRepetidos();
       vigiaSala();
       botaoDiag();
+      fbPainel();
+      fbEnviaPendentes();
     } catch (e) { /* camada nunca derruba o jogo */ }
   }
 
@@ -2970,6 +3226,6 @@ return sync(),r},api.__contadorPatched=!0}}catch(e){}}()
   else inicia();
 })();
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6c2a0c89a16caeb',t:'MTc5NzY0MzY4MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6c2a0c89a16caeb',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6c2e4db5ee41aa8',t:'MTc5NzY0NjQ2OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6c2e4db5ee41aa8',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
 </html>
