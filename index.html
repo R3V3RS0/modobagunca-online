@@ -718,6 +718,14 @@ html[data-mbg-theme="light"]{
 #mbgV92Marca b{color:var(--mbg-ok)}
 
 /* ---------- v9.2: vista da TV (sem controle administrativo) ---------- */
+/* O menu de ferramentas cresceu na v9 e passou da tela do celular: sem rolagem, os
+   últimos itens (reiniciar palavras, exportar, feedbacks) ficavam inalcançáveis. */
+#toolsModal{overflow-y:auto !important; overscroll-behavior:contain; -webkit-overflow-scrolling:touch}
+#toolsModal > #toolsModalPanel{margin-top:auto; margin-bottom:auto}
+@media (max-height:760px){
+  #toolsModalPanel{max-height:none}
+}
+
 body.mbg-v92-tv [data-action="open-tools"],
 body.mbg-v92-tv [data-action="open-packages"],
 body.mbg-v92-tv [data-action="open-history"],
@@ -741,7 +749,7 @@ body.mbg-v92-apresentador #mbgxBar{padding-bottom:calc(10px + env(safe-area-inse
   background:var(--mbg-bg2);color:var(--mbg-texto);font-weight:800;font-size:13.5px;min-height:48px;cursor:pointer}
 #mbgV92Baralho:active{transform:scale(.99)}
 </style>
-<meta name="mbg-versao" content="v92-nuvem-fa457a0b7a">
+<meta name="mbg-versao" content="v92-nuvem-26b35a31e0">
 </head>
 <body class="min-h-screen flex flex-col text-slate-100 selection:bg-indigo-500 selection:text-white" data-untimed="false" data-view="single">
 <noscript><div class="mx-auto max-w-5xl px-4 py-3 text-sm font-bold text-amber-200 bg-amber-950/60 border border-amber-500/40 rounded-xl">Ative o JavaScript para jogar Modo Bagunça.</div></noscript>
