@@ -135,6 +135,7 @@ class Sala:
         self.revisao = 0
         self.pato: dict | None = None
         self.ia: dict | None = None          # v12: tabuleiro do Imagem & Ação para a TV
+        self.manada: dict | None = None      # v21: Efeito Manada (pergunta/respostas/resultado)
         self.tel: dict | None = None
         self.tel_dono: str | None = None
         # --- v8: sala que não cai ---
@@ -422,6 +423,14 @@ async def ws_handler(request: web.Request) -> web.WebSocketResponse:
                 for outro in list(sala.clientes.values()):
                     if outro.id != cli.id:
                         await outro.enviar({"type": "ia", "ia": sala.ia})
+                continue
+
+            if tipo == "manada":
+                # v21: Efeito Manada — pergunta, respostas e resultado vão para todos da sala
+                sala.manada = dados.get("manada")
+                for outro in list(sala.clientes.values()):
+                    if outro.id != cli.id:
+                        await outro.enviar({"type": "manada", "manada": sala.manada})
                 continue
 
             if tipo == "reaction":

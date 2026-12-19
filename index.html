@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="pt-BR" data-build="v20.5-nuvem-baa6b1bb1d">
+<html lang="pt-BR" data-build="v21-nuvem-4004915b9d">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -759,7 +759,7 @@ body.mbg-v92-apresentador #mbgxBar{padding-bottom:calc(10px + env(safe-area-inse
   background:var(--mbg-bg2);color:var(--mbg-texto);font-weight:800;font-size:13.5px;min-height:48px;cursor:pointer}
 #mbgV92Baralho:active{transform:scale(.99)}
 </style>
-<meta name="mbg-versao" content="v20.5-nuvem-baa6b1bb1d">
+<meta name="mbg-versao" content="v21-nuvem-4004915b9d">
 
 <style id="mbg-arte-v203">
   /* v20.3 — tabuleiro = arte do usuário (o desenho vetorial fica no DOM, invisível, para a lógica) */
@@ -787,6 +787,86 @@ body.mbg-v92-apresentador #mbgxBar{padding-bottom:calc(10px + env(safe-area-inse
   #boardSizeSelector button > div:nth-child(3) { font-size: 9.5px; line-height: 1.1; }
   #boardSizeSelector button { padding-left: 3px; padding-right: 3px; }
 </style>
+<style id="md-estilo-v21">
+  /* v21 · Efeito Manada */
+  #mdCardJogo .md-capa { display:flex; align-items:center; justify-content:center; height:100%;
+    background: linear-gradient(135deg, #6d28d9 0%, #a855f7 45%, #f59e0b 100%); }
+  #mdCardJogo .md-capa span { font-size: 64px; filter: drop-shadow(0 6px 12px rgba(0,0,0,.45)); }
+  #mdCardJogo .md-seloNovo { position:absolute; top:10px; left:10px; background:#f59e0b; color:#2a1500;
+    font: 800 11px/1 'Trebuchet MS',sans-serif; padding:5px 9px; border-radius:99px; letter-spacing:.06em; }
+
+  .md-fundo { position: fixed; inset: 0; z-index: 90; background: rgba(9, 3, 22, .93);
+    display: flex; align-items: flex-end; justify-content: center; }
+  .md-fundo.md-oculto { display: none; }
+  @media (min-width: 620px) { .md-fundo { align-items: center; } }
+
+  .md-caixa { width: 100%; max-width: 560px; max-height: 94vh; overflow-y: auto;
+    background: linear-gradient(180deg, #1b1032 0%, #241441 60%, #1a0f2e 100%);
+    border: 1px solid rgba(245, 158, 11, .35); border-radius: 22px 22px 0 0;
+    box-shadow: 0 -10px 40px rgba(0,0,0,.6); color: #f7ecdd;
+    font-family: 'Trebuchet MS', system-ui, sans-serif; }
+  @media (min-width: 620px) { .md-caixa { border-radius: 22px; } }
+
+  .md-topo { display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px 10px; position: sticky; top: 0; z-index: 2;
+    background: linear-gradient(180deg, #1b1032 70%, rgba(27,16,50,0)); }
+  .md-selo { font-weight: 900; font-size: 12px; letter-spacing: .14em; color: #fbbf24; }
+  .md-x { width: 38px; height: 38px; border-radius: 12px; border: 1px solid rgba(255,255,255,.18);
+    background: rgba(255,255,255,.06); color: #f7ecdd; font-size: 17px; font-weight: 800; }
+
+  .md-corpo { padding: 4px 16px 22px; }
+  .md-corpo h2 { font-size: 26px; font-weight: 900; margin: 2px 0 6px; }
+  .md-corpo p { color: #cbb8e6; font-size: 14px; line-height: 1.45; }
+  .md-bloco { margin: 16px 0; }
+  .md-rotulo { font-size: 11px; font-weight: 900; letter-spacing: .12em; color: #a78bfa;
+    text-transform: uppercase; margin-bottom: 8px; display: block; }
+  .md-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .md-chip { padding: 9px 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16);
+    background: rgba(255,255,255,.05); color: #e9dcff; font-size: 13px; font-weight: 700; }
+  .md-chip.md-on { background: linear-gradient(180deg,#7c3aed,#5b21b6); border-color: #a78bfa; color: #fff;
+    box-shadow: 0 6px 16px rgba(124,58,237,.4); }
+
+  .md-botao { width: 100%; padding: 15px; border-radius: 16px; border: 0; font-weight: 900; font-size: 15px;
+    color: #2a1500; background: linear-gradient(180deg,#fbbf24,#f59e0b);
+    box-shadow: 0 10px 24px rgba(245,158,11,.32); letter-spacing: .02em; }
+  .md-botao.md-sec { background: rgba(255,255,255,.08); color: #f7ecdd; border: 1px solid rgba(255,255,255,.18);
+    box-shadow: none; }
+  .md-botao + .md-botao { margin-top: 10px; }
+
+  .md-cartao { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+    border-radius: 18px; padding: 16px; margin: 12px 0; }
+  .md-pergunta { font-size: 24px; font-weight: 900; line-height: 1.2; color: #fff; }
+  .md-tema { font-size: 11px; font-weight: 900; letter-spacing: .12em; color: #fbbf24; margin-bottom: 6px; }
+  .md-relogio { font-variant-numeric: tabular-nums; font-size: 30px; font-weight: 900; color: #34d399; margin-top: 8px; }
+  .md-relogio.md-apertado { color: #fb7185; }
+  .md-contagem { font-size: 13px; color: #cbb8e6; margin-top: 4px; }
+
+  .md-campo { display: flex; gap: 8px; margin-top: 12px; }
+  .md-campo input { flex: 1; min-width: 0; padding: 13px 14px; border-radius: 14px; font-size: 15px;
+    background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.16); color: #fff; }
+  .md-campo input::placeholder { color: #8f7fb0; }
+  .md-campo.md-duplo input:first-child { flex: 0 0 34%; }
+
+  .md-barra { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; margin: 10px 0; }
+  .md-barra .md-trilho { grid-column: 1 / -1; height: 10px; border-radius: 999px; background: rgba(255,255,255,.1);
+    overflow: hidden; }
+  .md-barra .md-preenche { display: block; height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg,#a855f7,#f59e0b); }
+  .md-barra .md-quem { font-size: 12px; color: #b7a6d4; }
+  .md-barra .md-n { font-weight: 900; color: #fbbf24; }
+  .md-barra.md-maioria .md-preenche { background: linear-gradient(90deg,#34d399,#fbbf24); }
+
+  .md-placar { display: grid; gap: 6px; }
+  .md-linhaplacar { display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    background: rgba(255,255,255,.05); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+  .md-linhaplacar b { color: #fbbf24; font-size: 16px; }
+  .md-dica { font-size: 12px; color: #9c8abb; margin-top: 10px; }
+  .md-aviso { font-size: 13px; color: #fbbf24; background: rgba(245,158,11,.12);
+    border: 1px solid rgba(245,158,11,.3); border-radius: 12px; padding: 10px 12px; margin-top: 12px; }
+  .md-pill { display:inline-block; font-size: 11px; font-weight: 900; letter-spacing: .08em;
+    padding: 4px 9px; border-radius: 999px; background: rgba(52,211,153,.16); color: #6ee7b7; }
+</style>
+
 </head>
 <body class="min-h-screen flex flex-col text-slate-100 selection:bg-indigo-500 selection:text-white" data-untimed="false" data-view="single">
 <noscript><div class="mx-auto max-w-5xl px-4 py-3 text-sm font-bold text-amber-200 bg-amber-950/60 border border-amber-500/40 rounded-xl">Ative o JavaScript para jogar Modo Bagunça.</div></noscript>
@@ -4201,7 +4281,7 @@ return sync(),r},api.__contadorPatched=!0}}catch(e){}}()
 <script>
 /* v20.2 — fura o cache antigo: o sw.js da v15 era cache-first e prendia a página velha */
 (function () {
-  var BUILD = "v20.5-nuvem-baa6b1bb1d";
+  var BUILD = "v21-nuvem-4004915b9d";
   window.__mbgBuild = BUILD;
   try { console.log("[Modo Bagunca] build " + BUILD); } catch (e) {}
   if (!("serviceWorker" in navigator)) return;
@@ -4412,5 +4492,436 @@ return sync(),r},api.__contadorPatched=!0}}catch(e){}}()
   window.__mbgRodada = { versao: "v20.4", pendente: function () { return pendente(estado()); } };
 })();
 </script>
+<script id="md-jogo-v21">
+/* v21 · EFEITO MANADA — todos respondem a mesma pergunta; quem cai na resposta da maioria pontua.
+   Sala online: a pergunta, as respostas e o resultado viajam pelo servidor de salas (tipo "manada"). */
+(function () {
+  "use strict";
+  if (window.__mbgManada) return;
+
+  var TEMAS = {
+    comida:    ["🍔 Comida", ["Uma fruta","Um sabor de pizza","Um doce brasileiro","Um sanduíche",
+      "Um acompanhamento do arroz com feijão","Uma comida de festa junina","Um sabor de sorvete",
+      "Uma bebida bem gelada","Um lanche da madrugada","Uma comida que dá trabalho de fazer",
+      "Um ingrediente da feijoada","Um café da manhã","Um molho","Uma comida de cinema",
+      "Um prato que leva ovo","Uma fruta fácil de descascar","Um sabor de bolo","Uma comida de praia"]],
+    lugares:   ["🌍 Lugares", ["Uma praia do Brasil","Um estado brasileiro","Um país da América do Sul",
+      "Um ponto turístico do Rio","Um lugar bom para ir no fim de semana","Uma capital europeia",
+      "Um lugar onde ninguém quer ficar","Um lugar muito frio","Um lugar muito quente",
+      "Um lugar para ver o mar","Um lugar cheio de gente","Um lugar silencioso",
+      "Uma cidade grande do mundo","Um lugar onde se fala outra língua","Um lugar para acampar",
+      "Uma loja","Um lugar para dançar","Um lugar para comemorar aniversário"]],
+    telas:     ["🎬 Filmes & TV", ["Um filme de super-herói","Um vilão de cinema","Uma série para maratonar",
+      "Um desenho animado","Um filme brasileiro","Um desenho dos anos 90","Um personagem de novela",
+      "Um filme que faz chorar","Uma animação da Disney","Um programa de auditório","Um filme de terror",
+      "Uma saga de filmes","Um personagem bobo","Um desenho da hora do almoço",
+      "Um filme antigo de sucesso","Um ator famoso","Um reality show","Um filme com muitos efeitos"]],
+    musica:    ["🎵 Música", ["Um estilo musical","Um instrumento musical","Uma banda famosa",
+      "Um cantor brasileiro","Uma música de beber","Uma música que todo mundo canta no churrasco",
+      "Um cantor pop internacional","Uma música infantil","Um ritmo nordestino","Uma música romântica",
+      "Uma dança","Um instrumento difícil de tocar","Uma música de carnaval","Uma dupla sertaneja",
+      "Um festival de música","Uma música para treinar","Um samba famoso","Uma música antiga"]],
+    cotidiano: ["🧠 Dia a dia", ["Um eletrodoméstico","Um objeto que tem na bolsa","Uma profissão",
+      "Um aplicativo de celular","Um meio de transporte","Um jeito de matar o tempo",
+      "Um programa de domingo","Uma coisa que a gente perde sempre","Um item de cozinha",
+      "Uma tarefa de casa","Uma desculpa para chegar atrasado","Uma coisa que tem no carro",
+      "Um objeto que não pode faltar na mochila","Um medo comum","Uma coisa que faz espirrar",
+      "Um superpoder","Uma coisa que quebra fácil","Um hábito chato"]],
+    brasil:    ["🇧🇷 Brasil", ["Um time de futebol","Um jogador de futebol famoso",
+      "Uma festa popular brasileira","Uma comida para levar ao churrasco","Uma gíria brasileira",
+      "Um bicho do Pantanal","Um ritmo do Brasil","Uma praia famosa do Nordeste","Uma novela antiga",
+      "Um clichê do brasileiro","Uma palavra que só existe no Brasil","Um programa de TV brasileiro",
+      "Uma cidade turística","Um carnaval famoso","Uma comida de rua","Um feriado brasileiro",
+      "Um cantor de forró","Um time do Nordeste"]]
+  };
+
+  var S = {
+    aberto: false, temas: ["comida", "lugares"], rodadas: 5, tempo: 45,
+    rodada: 0, pergunta: "", temaNome: "", prazo: 0, respostas: {}, resultado: null,
+    placar: {}, host: false, fim: false, esperando: true, soquetes: [], usadas: {}
+  };
+  try { S.eu = localStorage.getItem("md-nome") || ""; } catch (e) { S.eu = ""; }
+
+  /* ---------------------------------------------------------------- sala */
+  var WS = window.WebSocket;
+  function Gancho(url, proto) {
+    var ws = proto ? new WS(url, proto) : new WS(url);
+    try {
+      S.soquetes.push(ws);
+      ws.addEventListener("message", function (ev) {
+        var m;
+        try { m = JSON.parse(ev.data); } catch (e) { return; }
+        if (!m) return;
+        if (m.type === "manada" && m.manada) recebe(m.manada);
+        else if (m.type === "presence") S.temSala = true;
+        else if (m.type === "left") S.temSala = false;
+      });
+    } catch (e) {}
+    return ws;
+  }
+  if (WS) {
+    Gancho.prototype = WS.prototype;
+    ["CONNECTING", "OPEN", "CLOSING", "CLOSED"].forEach(function (k) { try { Gancho[k] = WS[k]; } catch (e) {} });
+    window.WebSocket = Gancho;
+  }
+
+  function envia(carga) {
+    var txt = JSON.stringify({ type: "manada", manada: carga }), foi = false;
+    S.soquetes.forEach(function (ws) {
+      try { if (ws && ws.readyState === 1) { ws.send(txt); foi = true; } } catch (e) {}
+    });
+    return foi;
+  }
+
+  function recebe(m) {
+    if (m.a === "oi") {                       // aparelho entrou agora: manda o estado da rodada
+      if (S.host) {
+        if (S.resultado) envia({ a: "resultado", resultado: S.resultado, placar: S.placar, rodada: S.rodada });
+        else if (S.pergunta && !S.aguardandoRevelar()) envia({ a: "pergunta", q: S.pergunta, tema: S.temaNome, r: S.rodada, prazo: S.prazo });
+      }
+      return;
+    }
+    if (m.a === "pergunta") {
+      if (S.host && m.r <= S.rodada) return;   // eco da própria pergunta
+      S.host = false; S.rodada = m.r || 1; S.pergunta = m.q || ""; S.temaNome = m.tema || "";
+      S.prazo = m.prazo || 0; S.respostas = {}; S.resultado = null; S.fim = false;
+      render(); return;
+    }
+    if (m.a === "resposta") {
+      if (!m.nome || !m.texto) return;
+      S.respostas[m.nome] = String(m.texto).slice(0, 40);
+      render(); return;
+    }
+    if (m.a === "resultado") {
+      S.resultado = m.resultado || null; S.placar = m.placar || S.placar; S.rodada = m.rodada || S.rodada;
+      render(); return;
+    }
+    if (m.a === "fim") { S.fim = true; S.placar = m.placar || S.placar; render(); }
+  }
+
+  S.aguardandoRevelar = function () { return !!S.resultado; };
+
+  /* ---------------------------------------------------------------- utilidades */
+  function limpa(t) {
+    return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function temasMarcados() { return S.temas.length ? S.temas : Object.keys(TEMAS); }
+  function sorteia() {
+    var lista = [];
+    temasMarcados().forEach(function (k) {
+      (TEMAS[k] ? TEMAS[k][1] : []).forEach(function (q) { lista.push({ q: q, tema: k }); });
+    });
+    var livres = lista.filter(function (x) { return !S.usadas[x.q]; });
+    if (!livres.length) { S.usadas = {}; livres = lista; }
+    var escolha = livres[Math.floor(Math.random() * livres.length)];
+    S.usadas[escolha.q] = true;
+    return escolha;
+  }
+  function contaRespostas() { return Object.keys(S.respostas).length; }
+  function mmss(ms) {
+    var s = Math.max(0, Math.round(ms / 1000));
+    return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
+  }
+
+  /* ---------------------------------------------------------------- jogo */
+  function comecarPartida() {
+    S.rodada = 0; S.placar = {}; S.resultado = null; S.respostas = {}; S.fim = false; S.usadas = {};
+    S.host = true;
+    proximaRodada();
+  }
+  function proximaRodada() {
+    S.rodada++;
+    if (S.rodada > S.rodadas) { S.fim = true; envia({ a: "fim", placar: S.placar }); render(); return; }
+    var e = sorteia();
+    S.pergunta = e.q; S.temaNome = (TEMAS[e.tema] || ["", []])[0];
+    S.prazo = Date.now() + S.tempo * 1000;
+    S.respostas = {}; S.resultado = null; S.fim = false; S.host = true;
+    envia({ a: "pergunta", q: S.pergunta, tema: S.temaNome, r: S.rodada, prazo: S.prazo });
+    render();
+  }
+  function responder(nome, texto) {
+    nome = String(nome || "").trim().slice(0, 18) || "Jogador";
+    texto = String(texto || "").trim().slice(0, 40);
+    if (!texto) return false;
+    S.respostas[nome] = texto;
+    envia({ a: "resposta", nome: nome, texto: texto });
+    render();
+    return true;
+  }
+  function revelar() {
+    var nomes = Object.keys(S.respostas);
+    if (!nomes.length) return;
+    var grupos = {}, ordem = [];
+    nomes.forEach(function (n) {
+      var k = limpa(S.respostas[n]) || "?";
+      if (!grupos[k]) { grupos[k] = { texto: S.respostas[n], nomes: [] }; ordem.push(k); }
+      grupos[k].nomes.push(n);
+    });
+    var lista = ordem.map(function (k) { return grupos[k]; })
+      .sort(function (a, b) { return b.nomes.length - a.nomes.length; });
+    var max = lista[0].nomes.length;
+    var unanime = lista.length === 1 && nomes.length >= 3;
+    var pontos = unanime ? 2 : 1;
+    var ganhadores = [];
+    lista.forEach(function (g) {
+      if (g.nomes.length === max) {
+        g.nomes.forEach(function (n) { S.placar[n] = (S.placar[n] || 0) + pontos; ganhadores.push(n); });
+        g.maioria = true;
+      }
+    });
+    S.resultado = {
+      grupos: lista.map(function (g) { return { texto: g.texto, nomes: g.nomes, maioria: !!g.maioria }; }),
+      unanime: unanime, pontos: pontos, ganhadores: ganhadores, total: nomes.length
+    };
+    envia({ a: "resultado", resultado: S.resultado, placar: S.placar, rodada: S.rodada });
+    render();
+  }
+  function placarOrdem() {
+    return Object.keys(S.placar).map(function (n) { return { nome: n, pts: S.placar[n] }; })
+      .sort(function (a, b) { return b.pts - a.pts || a.nome.localeCompare(b.nome); });
+  }
+
+  /* ---------------------------------------------------------------- tela */
+  function el(id) { return document.getElementById(id); }
+  function procura(corpo) { var c = el("mdCorpo"); if (c) c.innerHTML = corpo; }
+  function chipsTemas() {
+    return Object.keys(TEMAS).map(function (k) {
+      var on = S.temas.indexOf(k) >= 0;
+      return '<button class="md-chip' + (on ? " md-on" : "") + '" data-md="tema" data-tema="' + k + '">' +
+        TEMAS[k][0] + "</button>";
+    }).join("");
+  }
+  function linhasPlacar() {
+    var p = placarOrdem();
+    if (!p.length) return '<p class="md-dica">Ninguém pontuou ainda.</p>';
+    return '<div class="md-placar">' + p.map(function (x, i) {
+      return '<div class="md-linhaplacar"><span>' + (i === 0 ? "🏆 " : (i + 1) + ". ") +
+        escapeHtml(x.nome) + "</span><b>" + x.pts + " pt" + (x.pts === 1 ? "" : "s") + "</b></div>";
+    }).join("") + "</div>";
+  }
+  function escapeHtml(t) {
+    return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function telaInicio() {
+    return '<div class="md-corpo">' +
+      "<h2>Efeito Manada 🐑</h2>" +
+      '<p>Todos respondem à mesma pergunta. Quem pensa <b>igual à maioria</b> ganha ponto. ' +
+      "Se todo mundo pensar igual, vale <b>2 pontos</b>.</p>" +
+      '<div class="md-bloco"><span class="md-rotulo">1 · Temas</span><div class="md-chips">' + chipsTemas() + "</div></div>" +
+      '<div class="md-bloco"><span class="md-rotulo">2 · Rodadas</span><div class="md-chips">' +
+        [3, 5, 8].map(function (n) {
+          return '<button class="md-chip' + (S.rodadas === n ? " md-on" : "") + '" data-md="rodadas" data-n="' + n + '">' + n + "</button>";
+        }).join("") + "</div></div>" +
+      '<div class="md-bloco"><span class="md-rotulo">3 · Tempo por pergunta</span><div class="md-chips">' +
+        [30, 45, 60].map(function (n) {
+          return '<button class="md-chip' + (S.tempo === n ? " md-on" : "") + '" data-md="tempo" data-n="' + n + '">' + n + "s</button>";
+        }).join("") + "</div></div>" +
+      '<div class="md-bloco"><span class="md-rotulo">Quem está jogando</span>' +
+        '<div class="md-campo"><input id="mdMeuNome" maxlength="18" placeholder="Seu nome" value="' +
+        escapeHtml(S.eu) + '"></div>' +
+        '<p class="md-dica">Cada um abre o Efeito Manada no próprio celular. Com a sala online ligada, todo mundo ' +
+        "recebe a pergunta e as respostas se juntam sozinhas. Sem sala, o apresentador digita as respostas aqui.</p></div>" +
+      '<button class="md-botao" data-md="comecar">Começar partida</button>' +
+      (S.temSala ? "" : '<div class="md-aviso">💡 Para jogar cada um no seu celular, ligue a <b>Sala online</b> antes ' +
+        "(Jogos → Sala online → criar sala) e entre nos outros aparelhos pelo QR.</div>") +
+      "</div>";
+  }
+
+  function telaRodada() {
+    var meuNome = (el("mdMeuNome") && el("mdMeuNome").value) || S.eu || "";
+    var falta = S.prazo ? S.prazo - Date.now() : 0;
+    var cont = contaRespostas();
+    var cab = '<div class="md-cartao"><div class="md-tema">' + escapeHtml(S.temaNome || "MANADA") +
+      " · rodada " + S.rodada + " de " + S.rodadas + "</div>" +
+      '<div class="md-pergunta">' + escapeHtml(S.pergunta) + "</div>" +
+      '<div class="md-relogio" id="mdRelogio">' + mmss(falta) + "</div>" +
+      '<div class="md-contagem" id="mdContagem">' + cont + " resposta" + (cont === 1 ? "" : "s") + "</div></div>";
+
+    var resposta = "";
+    if (S.host) {
+      resposta = '<div class="md-campo md-duplo"><input id="mdNomeLocal" maxlength="18" placeholder="Nome">' +
+        '<input id="mdTextoLocal" maxlength="40" placeholder="Resposta"></div>' +
+        '<button class="md-botao md-sec" data-md="addlocal">Adicionar resposta</button>' +
+        '<button class="md-botao" data-md="revelar">Revelar a manada 🐑</button>';
+    } else {
+      resposta = '<div class="md-campo"><input id="mdTextoLocal" maxlength="40" placeholder="Sua resposta"></div>' +
+        '<button class="md-botao" data-md="enviar">Enviar resposta</button>' +
+        '<p class="md-dica">Aguardando o apresentador revelar a manada…</p>';
+    }
+    return '<div class="md-corpo">' + cab + resposta +
+      (Object.keys(S.respostas).length
+        ? '<div class="md-bloco"><span class="md-rotulo">Quem já respondeu</span><p class="md-dica">' +
+          Object.keys(S.respostas).map(escapeHtml).join(" · ") + "</p></div>" : "") + "</div>";
+  }
+
+  function telaResultado() {
+    var r = S.resultado;
+    var barras = r.grupos.map(function (g) {
+      var pct = Math.round((g.nomes.length / r.total) * 100);
+      return '<div class="md-barra' + (g.maioria ? " md-maioria" : "") + '">' +
+        '<span class="md-quem">' + escapeHtml(g.texto) + "</span>" +
+        '<span class="md-n">' + g.nomes.length + "×</span>" +
+        '<span class="md-trilho"><span class="md-preenche" style="width:' + pct + '%"></span></span>' +
+        '<span class="md-quem">' + g.nomes.map(escapeHtml).join(" · ") + "</span></div>";
+    }).join("");
+    var titulo = r.unanime ? "Todo mundo pensou igual! +2 para cada 🐑🐑" :
+      "A manada foi: " + escapeHtml(r.grupos[0].texto) + " (+" + r.pontos + " para quem acertou)";
+    var fim = S.rodada >= S.rodadas || S.fim;
+    return '<div class="md-corpo">' +
+      '<div class="md-cartao"><div class="md-tema">' + escapeHtml(S.temaNome) + " · " + escapeHtml(S.pergunta) + "</div>" +
+      '<div class="md-pergunta" style="font-size:19px">' + titulo + "</div>" +
+      '<div class="md-bloco">' + barras + "</div></div>" +
+      '<div class="md-bloco"><span class="md-rotulo">Placar</span>' + linhasPlacar() + "</div>" +
+      (fim
+        ? '<button class="md-botao" data-md="recomecar">Jogar de novo</button>'
+        : (S.host ? '<button class="md-botao" data-md="proxima">Próxima rodada →</button>'
+                  : '<p class="md-dica">Aguardando o apresentador…</p>')) +
+      "</div>";
+  }
+
+  function render() {
+    if (!S.aberto) return;
+    if (S.fim && !S.resultado) {
+      procura('<div class="md-corpo"><h2>Fim de jogo!</h2><div class="md-bloco">' + linhasPlacar() + "</div>" +
+        '<button class="md-botao" data-md="recomecar">Jogar de novo</button></div>');
+      return;
+    }
+    if (S.resultado) { procura(telaResultado()); return; }
+    if (S.pergunta) { procura(telaRodada()); return; }
+    procura(telaInicio());
+  }
+
+  /* ---------------------------------------------------------------- painel */
+  function abre() {
+    if (!el("mdPainel")) {
+      var d = document.createElement("div");
+      d.id = "mdPainel";
+      d.className = "md-fundo md-oculto";
+      d.innerHTML = '<div class="md-caixa"><div class="md-topo"><span class="md-selo">🐑 EFEITO MANADA</span>' +
+        '<button class="md-x" data-md="fechar" aria-label="Fechar">✕</button></div><div id="mdCorpo"></div></div>';
+      document.body.appendChild(d);
+    }
+    S.aberto = true;
+    el("mdPainel").classList.remove("md-oculto");
+    render();
+    envia({ a: "oi" });            // se já existe rodada rolando, o apresentador devolve o estado
+    if (!S.timer) S.timer = setInterval(relogio, 500);
+  }
+  function fecha() {
+    S.aberto = false;
+    if (el("mdPainel")) el("mdPainel").classList.add("md-oculto");
+  }
+  function relogio() {
+    if (!S.aberto) return;
+    var r = el("mdRelogio");
+    if (!r || !S.prazo || S.resultado) return;
+    var falta = S.prazo - Date.now();
+    r.textContent = mmss(falta);
+    r.classList.toggle("md-apertado", falta <= 10000);
+    var c = el("mdContagem");
+    if (c) c.textContent = contaRespostas() + " resposta" + (contaRespostas() === 1 ? "" : "s");
+    if (falta <= 0 && S.host && !S.resultado) {
+      if (Object.keys(S.respostas).length) revelar();
+      else { S.prazo = Date.now() + 5000; }
+    }
+  }
+
+  document.addEventListener("click", function (ev) {
+    var alvo = ev.target && ev.target.closest ? ev.target.closest("[data-md],[data-action='md-abrir'],#mdCardJogo") : null;
+    if (!alvo) return;
+    if (alvo.id === "mdCardJogo" || alvo.getAttribute("data-action") === "md-abrir") {
+      ev.preventDefault(); abre(); return;
+    }
+    var acao = alvo.getAttribute("data-md");
+    if (!acao) return;
+    ev.preventDefault();
+    if (acao === "fechar") { fecha(); return; }
+    if (acao === "tema") {
+      var k = alvo.getAttribute("data-tema");
+      var i = S.temas.indexOf(k);
+      if (i >= 0) S.temas.splice(i, 1); else S.temas.push(k);
+      render(); return;
+    }
+    if (acao === "rodadas") { S.rodadas = parseInt(alvo.getAttribute("data-n"), 10) || 5; render(); return; }
+    if (acao === "tempo") { S.tempo = parseInt(alvo.getAttribute("data-n"), 10) || 45; render(); return; }
+    if (acao === "comecar") {
+      var nome = (el("mdMeuNome") && el("mdMeuNome").value || "").trim();
+      if (nome) { S.eu = nome; try { localStorage.setItem("md-nome", nome); } catch (e) {} }
+      comecarPartida(); return;
+    }
+    if (acao === "revelar") { revelar(); return; }
+    if (acao === "proxima") { proximaRodada(); return; }
+    if (acao === "recomecar") { S.rodada = 0; S.placar = {}; S.resultado = null; S.fim = false; render(); return; }
+    if (acao === "addlocal") {
+      var n = (el("mdNomeLocal") && el("mdNomeLocal").value || "").trim() || ("Jogador " + (contaRespostas() + 1));
+      var t = (el("mdTextoLocal") && el("mdTextoLocal").value || "").trim();
+      if (responder(n, t)) { render(); var f = el("mdTextoLocal"); if (f) f.value = ""; }
+      return;
+    }
+    if (acao === "enviar") {
+      var txt = (el("mdTextoLocal") && el("mdTextoLocal").value || "").trim();
+      var quem = S.eu || "Jogador";
+      if (responder(quem, txt)) { var g = el("mdTextoLocal"); if (g) g.value = ""; }
+      return;
+    }
+  }, true);
+
+  document.addEventListener("keydown", function (ev) {
+    if (!S.aberto || ev.key !== "Enter") return;
+    var alvo = ev.target;
+    if (!alvo || !alvo.id || alvo.id.indexOf("md") !== 0) return;
+    ev.preventDefault();
+    if (alvo.id === "mdTextoLocal" && !S.host) {
+      var quem = S.eu || "Jogador";
+      if (responder(quem, alvo.value)) alvo.value = "";
+    } else if (alvo.id === "mdTextoLocal" && S.host) {
+      document.querySelector('[data-md="addlocal"]').click();
+    }
+  }, true);
+
+  /* ---------------------------------------------------------------- cartão na lista de jogos */
+  function poeCard() {
+    if (document.getElementById("mdCardJogo")) return;
+    var ref = document.querySelector('[data-game="mimicos"]');
+    if (!ref || !ref.parentElement) return;
+    var card = ref.cloneNode(true);
+    card.id = "mdCardJogo";
+    card.removeAttribute("data-game");
+    card.setAttribute("data-action", "md-abrir");
+    card.className = ref.className.replace(/game-card--\w+/g, "game-card--purple");
+    card.innerHTML =
+      '<div class="game-art"><span style="font-size:64px;line-height:1;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))">🐑</span></div>' +
+      '<div class="flex items-center gap-2 mb-1">' +
+        '<h3>Efeito Manada</h3>' +
+        '<span style="font-size:9.5px;font-weight:900;padding:2px 7px;border-radius:99px;' +
+          'background:rgba(217,70,239,.22);color:#f0abfc;letter-spacing:.05em">NOVO</span>' +
+      "</div>" +
+      "<p>Todos respondem à mesma pergunta. Quem pensa igual à maioria pontua.</p>" +
+      '<div class="mt-3 flex flex-wrap gap-2">' +
+        ["108 perguntas", "6 temas", "Online"].map(function (t) {
+          return '<span class="bg-slate-800" style="font-size:10.5px;font-weight:800;padding:3px 8px;' +
+            'border-radius:8px;border:1px solid">' + t + "</span>";
+        }).join("") +
+      "</div>" +
+      "<div>JOGAR →</div>";
+    ref.parentElement.appendChild(card);
+  }
+  setInterval(poeCard, 1200);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poeCard);
+  else poeCard();
+
+  window.__mbgManada = {
+    versao: "v21.0",
+    abre: abre, fecha: fecha,
+    estado: function () { return JSON.parse(JSON.stringify({ rodada: S.rodada, pergunta: S.pergunta, placar: S.placar, respostas: S.respostas, resultado: S.resultado, host: S.host, temas: S.temas, rodadas: S.rodadas, tempo: S.tempo })); },
+    responder: responder, revelar: revelar, comecar: comecarPartida, proxima: proximaRodada,
+    temas: Object.keys(TEMAS), banco: TEMAS
+  };
+})();
+</script>
+
 </body>
 </html>
