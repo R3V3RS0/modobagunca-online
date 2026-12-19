@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="pt-BR" data-build="v20.4-nuvem-b62baac326">
+<html lang="pt-BR" data-build="v20.5-nuvem-baa6b1bb1d">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -759,7 +759,7 @@ body.mbg-v92-apresentador #mbgxBar{padding-bottom:calc(10px + env(safe-area-inse
   background:var(--mbg-bg2);color:var(--mbg-texto);font-weight:800;font-size:13.5px;min-height:48px;cursor:pointer}
 #mbgV92Baralho:active{transform:scale(.99)}
 </style>
-<meta name="mbg-versao" content="v20.4-nuvem-b62baac326">
+<meta name="mbg-versao" content="v20.5-nuvem-baa6b1bb1d">
 
 <style id="mbg-arte-v203">
   /* v20.3 — tabuleiro = arte do usuário (o desenho vetorial fica no DOM, invisível, para a lógica) */
@@ -779,6 +779,13 @@ body.mbg-v92-apresentador #mbgxBar{padding-bottom:calc(10px + env(safe-area-inse
   #btnRoundSuccess.mbg-espera, #btnRoundFail.mbg-espera {
     opacity: .72; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .22);
   }
+</style>
+<style id="mbg-modulos-v205">
+  /* v20.5 — cabem cinco módulos de tabuleiro no cartão (18/24/36/48/60) */
+  #boardSizeSelector button > div:first-child { font-size: 12.5px; line-height: 1.15; letter-spacing: .01em; }
+  #boardSizeSelector button > div:nth-child(2) { font-size: 9.5px; }
+  #boardSizeSelector button > div:nth-child(3) { font-size: 9.5px; line-height: 1.1; }
+  #boardSizeSelector button { padding-left: 3px; padding-right: 3px; }
 </style>
 </head>
 <body class="min-h-screen flex flex-col text-slate-100 selection:bg-indigo-500 selection:text-white" data-untimed="false" data-view="single">
@@ -1632,7 +1639,7 @@ nextTurn(state2,config2)}const finalPositions=state2.teams.map(t=>t.position)
 return{rounds:rounds,moves:moves,winnerIdx:finalPositions.indexOf(Math.max(...finalPositions)),leadChanges:leadChanges,specialHits:specialHits,bonusHits:bonusHits,chaosHits:chaosHits,finalPositions:finalPositions}}function stdDev(values){if(!values.length)return 0
 const mean=values.reduce((a,b)=>a+b,0)/values.length,variance=values.reduce((a,b)=>a+(b-mean)**2,0)/values.length
 return Math.sqrt(variance)}var $3=id=>document.getElementById(id),$$=sel=>[...document.querySelectorAll(sel)]
-function esc3(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}var TEAM_COLORS2=["#3b82f6","#ef4444","#10b981","#f59e0b","#a855f7","#ec4899"],BOARD_SIZES=[24,36,48],ROUND_TIMES=[45,60,75],config=function(){const raw=read("mimicos_pro_config_v2",{}),base=createConfig(),merged={...base,...raw,packages:loadPackages(),branding:loadBranding(),teams:Array.isArray(raw.teams)&&raw.teams.length>=2?raw.teams.slice(0,6):base.teams}
+function esc3(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}var TEAM_COLORS2=["#3b82f6","#ef4444","#10b981","#f59e0b","#a855f7","#ec4899"],BOARD_SIZES=[18,24,36,48,60],ROUND_TIMES=[45,60,75],config=function(){const raw=read("mimicos_pro_config_v2",{}),base=createConfig(),merged={...base,...raw,packages:loadPackages(),branding:loadBranding(),teams:Array.isArray(raw.teams)&&raw.teams.length>=2?raw.teams.slice(0,6):base.teams}
 return merged.untimed=Boolean(merged.untimed),merged}(),state=createGame(config),history=function(){const list=read("mimicos_pro_history_v2",[])
 return Array.isArray(list)?list.slice(0,100):[]}(),tournament=function(){const t=read("mimicos_pro_tournament_v2",null)
 return t&&Array.isArray(t.matches)?t:null}(),historyStack=[],pendingSnapshot=null,soundOn=!0,clockOffset=0,viewRole="single",remoteControlled=!1,duelTimerHandle=null,duelRunning=!1,undoBusy=!1,lastRemoteRevision=-1,conceptUI=null,telUI=null,patoUI=null,lastPatoBroadcast="",paperTimerHandle=null,paperSeconds=45,spyPlayers=[],spyIds=new Set,spyWord="",spySeen=0,now=()=>Date.now()+clockOffset,audioCtx=null
@@ -1716,7 +1723,7 @@ btn.type="button",btn.dataset.profile=id,btn.className="p-2.5 rounded-xl border 
 var profile}),profSel.appendChild(btn)}),$3("profileDescription").textContent=PROFILES[config.profile].description
 const sizeSel=$3("boardSizeSelector")
 sizeSel.innerHTML="",BOARD_SIZES.forEach(size=>{const active=config.boardSize===size,btn=document.createElement("button")
-btn.type="button",btn.dataset.size=String(size),btn.className="p-2.5 rounded-xl border text-center transition "+(active?"bg-indigo-600 border-indigo-400 text-white":"bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700"),btn.innerHTML=`<div class="text-sm font-extrabold">${24===size?"Curto":36===size?"Padrão":"Longo"}</div><div class="text-[10px] opacity-75">${size} casas</div>`,btn.addEventListener("click",()=>function(size){config.boardSize=size,persist(),renderSetup()}(size)),sizeSel.appendChild(btn)})
+btn.type="button",btn.dataset.size=String(size),btn.className="p-2.5 rounded-xl border text-center transition "+(active?"bg-indigo-600 border-indigo-400 text-white":"bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700"),btn.innerHTML=`<div class="text-[12.5px] font-extrabold leading-tight">${18===size?"Relâmpago":24===size?"Curta":36===size?"Padrão":48===size?"Longa":"Maratona"}</div><div class="text-[10px] opacity-75">${size} casas</div><div class="text-[10px] opacity-60">${18===size?"~8 min":24===size?"~12 min":36===size?"~18 min":48===size?"~25 min":"~32 min"}</div>`,btn.addEventListener("click",()=>function(size){config.boardSize=size,persist(),renderSetup()}(size)),sizeSel.appendChild(btn)})
 const timeSel=$3("timerDurationSelector")
 timeSel.innerHTML=""
 const untimed=config.untimed||MODES[config.mode].untimed
@@ -4194,7 +4201,7 @@ return sync(),r},api.__contadorPatched=!0}}catch(e){}}()
 <script>
 /* v20.2 — fura o cache antigo: o sw.js da v15 era cache-first e prendia a página velha */
 (function () {
-  var BUILD = "v20.4-nuvem-b62baac326";
+  var BUILD = "v20.5-nuvem-baa6b1bb1d";
   window.__mbgBuild = BUILD;
   try { console.log("[Modo Bagunca] build " + BUILD); } catch (e) {}
   if (!("serviceWorker" in navigator)) return;
