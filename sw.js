@@ -1,7 +1,7 @@
-/* Service Worker — Modo Bagunça v20.2-nuvem-8682aa5c3f
+/* Service Worker — Modo Bagunça v20.4-nuvem-b62baac326
    HTML sempre da rede (cai no cache só offline). O sw.js antigo (mbg-cache-v15, da v15)
    guardava o HTML para sempre e travava o site numa versão velha. */
-const CACHE = "mbg-nuvem-v20.2-nuvem-8682aa5c3f";
+const CACHE = "mbg-nuvem-v20.4-nuvem-b62baac326";
 const ESSENCIAIS = ["/", "/index.html"];
 
 self.addEventListener("install", (e) => {
