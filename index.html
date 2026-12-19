@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="pt-BR">
+<html lang="pt-BR" data-build="v20.2-nuvem-8682aa5c3f">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -759,7 +759,7 @@ body.mbg-v92-apresentador #mbgxBar{padding-bottom:calc(10px + env(safe-area-inse
   background:var(--mbg-bg2);color:var(--mbg-texto);font-weight:800;font-size:13.5px;min-height:48px;cursor:pointer}
 #mbgV92Baralho:active{transform:scale(.99)}
 </style>
-<meta name="mbg-versao" content="v20.1-nuvem-fbf1bf5eeb">
+<meta name="mbg-versao" content="v20.2-nuvem-8682aa5c3f">
 
 </head>
 <body class="min-h-screen flex flex-col text-slate-100 selection:bg-indigo-500 selection:text-white" data-untimed="false" data-view="single">
@@ -4170,6 +4170,38 @@ return sync(),r},api.__contadorPatched=!0}}catch(e){}}()
   document.addEventListener("click", function () { setTimeout(roda, 350); }, true);
 })();
 
+</script>
+
+<script>
+/* v20.2 — fura o cache antigo: o sw.js da v15 era cache-first e prendia a página velha */
+(function () {
+  var BUILD = "v20.2-nuvem-8682aa5c3f";
+  window.__mbgBuild = BUILD;
+  try { console.log("[Modo Bagunca] build " + BUILD); } catch (e) {}
+  if (!("serviceWorker" in navigator)) return;
+  var CHAVE = "mbg-build", antigo = null;
+  try { antigo = localStorage.getItem(CHAVE); } catch (e) {}
+  function guarda() { try { localStorage.setItem(CHAVE, BUILD); } catch (e) {} }
+  function registra() {
+    try { navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }); } catch (e) {}
+  }
+  navigator.serviceWorker.getRegistrations().then(function (regs) {
+    if (!regs.length) { guarda(); registra(); return; }
+    if (antigo === BUILD) { registra(); return; }
+    Promise.all(regs.map(function (r) { return r.unregister(); }))
+      .then(function () { return window.caches ? caches.keys() : []; })
+      .then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); })
+      .then(function () {
+        guarda();
+        var ja = false;
+        try { ja = sessionStorage.getItem("mbg-recarregou") === "1"; } catch (e) {}
+        if (!ja) {
+          try { sessionStorage.setItem("mbg-recarregou", "1"); } catch (e) {}
+          location.reload();
+        }
+      });
+  }).catch(function () { registra(); });
+})();
 </script>
 </body>
 </html>
