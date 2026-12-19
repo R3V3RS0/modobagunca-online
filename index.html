@@ -628,7 +628,120 @@ html[data-theme="light"] .mbg-hero .mbg-v7-veu{background:rgba(255,255,255,.55) 
 #mbgV7Fb button.principal{background:#4f46e5;border-color:#6366f1}
 #mbgV7Fb .vazio{color:#b4a9e0;font-size:13px;padding:10px 0}
 </style>
-<meta name="mbg-versao" content="nuvem-dfda9a49e9">
+<style id="mbg-v8">
+/* ---------- v8: sala que não cai ---------- */
+#mbgV8Assumir{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  z-index:70;display:none;align-items:center;gap:8px;border:2px solid #fde68a;border-radius:999px;
+  background:linear-gradient(#4f46e5,#3730a3);color:#fff;font-weight:900;font-size:13.5px;
+  padding:12px 18px;min-height:48px;box-shadow:0 8px 22px #0006,0 3px 0 #1e1b4b;cursor:pointer}
+#mbgV8Assumir.aberto{display:inline-flex}
+#mbgV8Assumir:active{transform:translateX(-50%) scale(.97)}
+#mbgV8Convite{margin:10px auto 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+#mbgV8Convite button{border:1px solid #6366f1;background:#312e81;color:#eef2ff;border-radius:10px;
+  padding:10px 12px;font-size:12.5px;font-weight:800;min-height:44px}
+#mbgV8Convite .quem{font-size:12px;color:#c7d2fe;text-align:center;width:100%}
+.mbg-v8-nota{font-size:11.5px;color:#a5b4fc;text-align:center;margin:6px 0 0}
+</style>
+<style id="mbg-v9">
+/* ---------- v9: presets de 1 clique ---------- */
+#mbgV9Presets{background:#141035;border:1px solid #3a2c6b;border-radius:16px;padding:14px 14px 12px;
+  margin:0 0 4px;box-shadow:0 6px 18px #0004}
+#mbgV9Presets h3{margin:0 0 2px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#c4b5fd;
+  font-weight:900}
+#mbgV9Presets .sub{margin:0 0 10px;font-size:12px;color:#a9a0d6}
+.mbg-v9-fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.mbg-v9-preset{display:flex;flex-direction:column;gap:2px;text-align:left;border:2px solid #4c3f86;
+  background:#1d1446;color:#fff;border-radius:13px;padding:10px 12px;min-height:58px;cursor:pointer}
+.mbg-v9-preset b{font-size:14px;font-weight:900}
+.mbg-v9-preset small{font-size:11.5px;color:#b8aee6;line-height:1.25}
+.mbg-v9-preset[aria-pressed="true"]{border-color:#a78bfa;background:#33257a;box-shadow:0 0 0 2px #7c3aed55 inset}
+.mbg-v9-preset:active{transform:scale(.98)}
+#mbgV9Resumo{margin:10px 0 0;font-size:12.5px;color:#d7cffb;font-weight:700}
+#mbgV9Ajustar{margin-top:8px;border:1px solid #4c3f86;background:#1d1446;color:#ddd6fe;border-radius:10px;
+  padding:8px 12px;font-size:12.5px;font-weight:800;min-height:40px;cursor:pointer}
+body.mbg-v9-simples #mbgV9Fina{display:none}
+#mbgV9Fina{margin-top:2px}
+
+/* ---------- v9: legenda das casas ---------- */
+#mbgV9Legenda{margin:8px 0 0;background:#141035;border:1px solid #3a2c6b;border-radius:12px;padding:8px 10px;
+  font-size:11.5px;color:#cfc7f7;line-height:1.5}
+#mbgV9Legenda b{color:#fff;font-weight:900}
+#mbgV9Legenda span{white-space:nowrap;margin-right:10px;display:inline-block}
+
+/* ---------- v9: cold start / reconectar ---------- */
+#mbgV9Aviso{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom));
+  z-index:75;background:#1e1b4b;border:1px solid #6366f1;color:#e0e7ff;border-radius:12px;padding:10px 14px;
+  font-size:12.5px;font-weight:700;max-width:92vw;box-shadow:0 10px 26px #0007;display:none}
+#mbgV9Aviso.aberto{display:block}
+#mbgV9Aviso button{margin-left:8px;border:1px solid #a5b4fc;background:#4338ca;color:#fff;border-radius:9px;
+  padding:6px 10px;font-size:12px;font-weight:800;min-height:34px;cursor:pointer}
+
+/* ---------- v9: status sem contradição ---------- */
+body.mbg-v9-online #onlineStatusBadge:not(.mbg-v9-manter){display:none}
+</style>
+<style id="mbg-v92">
+/* ---------- v9.2: tokens semânticos ---------- */
+:root{
+  --mbg-bg:#0f0a24; --mbg-bg2:#1d1440; --mbg-borda:#3a2c6b;
+  --mbg-texto:#e9e5ff; --mbg-texto-fraco:#b4a9e0;
+  --mbg-acento:#7c5cff; --mbg-acento-2:#a78bfa;
+  --mbg-ok:#22c55e; --mbg-alerta:#f59e0b; --mbg-erro:#ef4444;
+  --mbg-equipe-1:#38bdf8; --mbg-equipe-2:#fb7185; --mbg-equipe-3:#facc15;
+  --mbg-equipe-4:#4ade80; --mbg-equipe-5:#c084fc; --mbg-equipe-6:#fb923c;
+  --mbg-raio:14px;
+}
+html[data-mbg-theme="light"]{
+  --mbg-bg:#f6f4ff; --mbg-bg2:#ffffff; --mbg-borda:#ddd6fe;
+  --mbg-texto:#1e1b4b; --mbg-texto-fraco:#4c1d95;
+  --mbg-acento:#6d28d9; --mbg-acento-2:#7c3aed;
+  --mbg-ok:#15803d; --mbg-alerta:#b45309; --mbg-erro:#b91c1c;
+}
+
+/* as peças das camadas passam a usar os tokens (nada de cor solta) */
+#mbgV9Presets{background:var(--mbg-bg2);border:1px solid var(--mbg-borda);border-radius:var(--mbg-raio);color:var(--mbg-texto)}
+#mbgV9Presets h3{color:var(--mbg-acento-2)}
+#mbgV9Presets .sub{color:var(--mbg-texto-fraco)}
+.mbg-v9-preset{background:var(--mbg-bg);border:2px solid var(--mbg-borda);color:var(--mbg-texto)}
+.mbg-v9-preset small{color:var(--mbg-texto-fraco)}
+.mbg-v9-preset[aria-pressed="true"]{border-color:var(--mbg-acento-2);background:color-mix(in srgb, var(--mbg-acento) 28%, var(--mbg-bg))}
+#mbgV9Resumo{color:var(--mbg-texto)}
+#mbgV9Ajustar{background:var(--mbg-bg);border:1px solid var(--mbg-borda);color:var(--mbg-texto)}
+#mbgV9Legenda{background:var(--mbg-bg2);border:1px solid var(--mbg-borda);color:var(--mbg-texto-fraco)}
+#mbgV9Legenda b{color:var(--mbg-texto)}
+#mbgV9Aviso{background:var(--mbg-bg2);border:1px solid var(--mbg-acento);color:var(--mbg-texto)}
+#mbgV9Aviso button{background:var(--mbg-acento);border-color:var(--mbg-acento-2);color:#fff}
+#mbgV8Assumir{background:linear-gradient(var(--mbg-acento),color-mix(in srgb, var(--mbg-acento) 70%, #000));border-color:var(--mbg-alerta);color:#fff}
+
+/* ---------- v9.2: aviso de contraste no white-label ---------- */
+#mbgV92Marca{margin:8px 0 0;font-size:12px;font-weight:700;color:var(--mbg-texto-fraco);display:none}
+#mbgV92Marca.aberto{display:block}
+#mbgV92Marca b{color:var(--mbg-ok)}
+
+/* ---------- v9.2: vista da TV (sem controle administrativo) ---------- */
+body.mbg-v92-tv [data-action="open-tools"],
+body.mbg-v92-tv [data-action="open-packages"],
+body.mbg-v92-tv [data-action="open-history"],
+body.mbg-v92-tv [data-action="open-branding"],
+body.mbg-v92-tv [data-action="open-feedback"],
+body.mbg-v92-tv [data-action="install-pwa"],
+body.mbg-v92-tv [data-action="restart"],
+body.mbg-v92-tv [data-action="undo"],
+body.mbg-v92-tv [data-action="return-setup"],
+body.mbg-v92-tv [data-action="go-home"],
+body.mbg-v92-tv #mbgxBar,
+body.mbg-v92-tv #btnUndo,
+body.mbg-v92-tv #mbgV92Baralho{display:none !important}
+
+/* ---------- v9.2: vista do apresentador (polegar) ---------- */
+body.mbg-v92-apresentador #mbgxBar button{min-height:56px;font-size:15px}
+body.mbg-v92-apresentador #mbgxBar{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+
+/* ---------- v9.2: botão de reiniciar baralho ---------- */
+#mbgV92Baralho{width:100%;text-align:left;padding:12px;border-radius:12px;border:1px solid var(--mbg-borda);
+  background:var(--mbg-bg2);color:var(--mbg-texto);font-weight:800;font-size:13.5px;min-height:48px;cursor:pointer}
+#mbgV92Baralho:active{transform:scale(.99)}
+</style>
+<meta name="mbg-versao" content="v92-nuvem-fa457a0b7a">
 </head>
 <body class="min-h-screen flex flex-col text-slate-100 selection:bg-indigo-500 selection:text-white" data-untimed="false" data-view="single">
 <noscript><div class="mx-auto max-w-5xl px-4 py-3 text-sm font-bold text-amber-200 bg-amber-950/60 border border-amber-500/40 rounded-xl">Ative o JavaScript para jogar Modo Bagunça.</div></noscript>
@@ -1318,7 +1431,7 @@ case"created":case"joined":this.roomCode=msg.code,this.role=msg.role,this.closed
 break
 case"presence":this.handlers.onPresence(msg.clients||[],msg.presenterId||null),this.maybeStartWebRtc(msg.clients||[])
 break
-case"state":"presenter"!==this.role&&msg.state&&this.handlers.onRemoteState({state:msg.state,config:msg.config,now:msg.now||Date.now(),revision:msg.revision||0})
+case"state":("presenter"!==this.role||!!msg.assume)&&msg.state&&this.handlers.onRemoteState({state:msg.state,config:msg.config,now:msg.now||Date.now(),revision:msg.revision||0})
 break
 case"reaction":this.handlers.onReaction({emoji:msg.emoji,from:msg.from,at:msg.at||Date.now()})
 break
@@ -2150,7 +2263,7 @@ const standalone=()=>Boolean(window.matchMedia&&window.matchMedia("(display-mode
 if(!btn)return
 const available=Boolean(deferredPrompt)&&!standalone()
 btn.classList.toggle("hidden",!available),opts.onInstallAvailable?.(available)}
-void 0,window.addEventListener("beforeinstallprompt",e=>{e.preventDefault(),deferredPrompt=e,setStatus("instalação disponível"),refreshInstallButton()}),window.addEventListener("appinstalled",()=>{deferredPrompt=null,setStatus("app instalado"),refreshInstallButton()})
+"serviceWorker"in navigator&&"file:"!==location.protocol?navigator.serviceWorker.register("/sw.js").then(()=>setStatus("service worker ativo")).catch(()=>setStatus("service worker indisponível")):setStatus("service worker não suportado"),window.addEventListener("beforeinstallprompt",e=>{e.preventDefault(),deferredPrompt=e,setStatus("instalação disponível"),refreshInstallButton()}),window.addEventListener("appinstalled",()=>{deferredPrompt=null,setStatus("app instalado"),refreshInstallButton()})
 const releaseWakeLock=()=>{try{wakeLock?.release?.()}catch{}wakeLock=null}
 document.addEventListener("visibilitychange",()=>{"visible"===document.visibilityState&&null===wakeLock&&"wakeLock"in navigator||"hidden"===document.visibilityState&&releaseWakeLock()})
 const updateNetwork=()=>{const el=document.getElementById("onlineStatusBadge")
@@ -3226,6 +3339,818 @@ return sync(),r},api.__contadorPatched=!0}}catch(e){}}()
   else inicia();
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6c2e4db5ee41aa8',t:'MTc5NzY0NjQ2OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6c2e4db5ee41aa8',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script id="mbg-v8">
+(function () {
+  "use strict";
+  if (window.__mbgV8) return;
+  window.__mbgV8 = true;
+
+  var SALA_CHAVE = "mbg-v7-sala";       /* a marca que a camada v7 grava */
+  var PILL = null;
+  var ULTIMO_CODIGO = "";
+
+  /* ---------- utilidades ---------- */
+  function texto(el) { return el ? (el.textContent || "") : ""; }
+  function conectado() {
+    var st = document.getElementById("onlineStatusText");
+    return /conectado\s+[àa]\s+sala/i.test(texto(st));
+  }
+  function codigoDaSala() {
+    var st = texto(document.getElementById("onlineStatusText"));
+    var m = st.match(/sala\s+([A-Z0-9]{4,6})/i);
+    if (m) return m[1].toUpperCase();
+    try {
+      var salva = JSON.parse(localStorage.getItem(SALA_CHAVE) || "null");
+      if (salva && salva.code) return String(salva.code).toUpperCase();
+    } catch (e) {}
+    var q = (location.search || "").match(/room=([A-Z0-9]{4,6})/i);
+    return q ? q[1].toUpperCase() : "";
+  }
+  function papelLocal() {
+    try {
+      var salva = JSON.parse(localStorage.getItem(SALA_CHAVE) || "null");
+      if (salva && salva.role) return String(salva.role);
+    } catch (e) {}
+    var q = (location.search || "").match(/role=([a-z]+)/i);
+    return q ? q[1].toLowerCase() : "";
+  }
+  function temApresentador() {
+    var p = document.getElementById("onlinePresence");
+    if (!p) return true;
+    return /apresentador/i.test(texto(p));
+  }
+  function temGenteNaSala() {
+    var p = document.getElementById("onlinePresence");
+    if (!p) return false;
+    var t = texto(p).trim();
+    if (t.length < 2) return false;
+    return /[a-zà-ú]/i.test(t);
+  }
+
+  /* ---------- 1. assumir a sala ---------- */
+  function criaPill() {
+    if (PILL) return PILL;
+    PILL = document.createElement("button");
+    PILL.type = "button";
+    PILL.id = "mbgV8Assumir";
+    PILL.textContent = "🎤 Assumir a sala";
+    PILL.addEventListener("click", function () {
+      var codigo = codigoDaSala();
+      if (!codigo) return;
+      PILL.textContent = "Assumindo…";
+      var url = "?room=" + encodeURIComponent(codigo) + "&role=presenter";
+      try { location.replace(url); } catch (e) {}
+    });
+    document.body.appendChild(PILL);
+    return PILL;
+  }
+
+  function vigiaDono() {
+    var podeAssumir = false;
+    try {
+      var papel = papelLocal();
+      var codigo = codigoDaSala();
+      if (codigo && papel !== "presenter" && conectado() && temGenteNaSala() && !temApresentador()) {
+        podeAssumir = true;
+      }
+    } catch (e) {}
+    var p = criaPill();
+    var rotulo = podeAssumir ? "🎤 Assumir a sala" : "";
+    if (p.textContent !== rotulo && (podeAssumir || p.classList.contains("aberto"))) p.textContent = rotulo;
+    if (podeAssumir) p.classList.add("aberto"); else p.classList.remove("aberto");
+  }
+
+  /* ---------- 2. convite com o papel certo do jogo ---------- */
+  function jogoAtual() {
+    try {
+      var api = window.__mimicos;
+      if (api && api.getConfig) {                 /* o jogo mora em config.gameKind */
+        var cfg = api.getConfig();
+        if (cfg && cfg.gameKind) return String(cfg.gameKind);
+      }
+    } catch (e) {}
+    var telas = ["telScreen", "patoScreen", "conceptScreen", "gameScreen"];
+    for (var i = 0; i < telas.length; i++) {
+      var el = document.getElementById(telas[i]);
+      if (el && el.offsetParent !== null) {
+        return telas[i] === "telScreen" ? "telestrations" : telas[i] === "patoScreen" ? "pato" :
+               telas[i] === "conceptScreen" ? "concept" : "mimicos";
+      }
+    }
+    return "";
+  }
+  function papelDoJogo(jogo) {
+    /* no Telestrations cada convidado recebe um papel para desenhar */
+    return jogo === "telestrations" ? "player" : "spectator";
+  }
+  function nomeDoJogo(jogo) {
+    return ({ telestrations: "Telestrations", pato: "Nem a Pato!", concept: "Concept", mimicos: "Mímicos" })[jogo] || "jogo";
+  }
+  function linkDeConvite(jogo) {
+    var codigo = codigoDaSala();
+    if (!codigo) return "";
+    var base = location.origin + location.pathname;   /* mesma pasta/site */
+    return base + "?room=" + encodeURIComponent(codigo) + "&role=" + papelDoJogo(jogo || jogoAtual());
+  }
+
+  function painelConvite() {
+    var modal = document.getElementById("onlineModal");
+    if (!modal) return;
+    var codigo = codigoDaSala();
+    var caixa = document.getElementById("mbgV8Convite");
+    if (!codigo) { if (caixa) caixa.remove(); return; }
+    if (!caixa) {
+      caixa = document.createElement("div");
+      caixa.id = "mbgV8Convite";
+      modal.appendChild(caixa);
+      caixa.addEventListener("click", function (ev) {
+        var alvo = ev.target;
+        if (!alvo || !alvo.getAttribute) return;
+        if (alvo.getAttribute("data-v8") !== "copiar") return;
+        var link = linkDeConvite();
+        var feito = function () { alvo.textContent = "✅ Convite copiado"; };
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(feito, feito);
+          else {
+            var area = document.createElement("textarea");
+            area.value = link; document.body.appendChild(area); area.select();
+            document.execCommand("copy"); area.remove(); feito();
+          }
+        } catch (e) { feito(); }
+      });
+    }
+    var jogo = jogoAtual();
+    var papel = papelDoJogo(jogo);
+    var rotulo = "🎟️ Convite do " + nomeDoJogo(jogo) + " (entra como " + (papel === "player" ? "jogador" : "espectador") + ")";
+    if (caixa.getAttribute("data-jogo") !== jogo) {
+      caixa.setAttribute("data-jogo", jogo);
+      caixa.innerHTML =
+        '<div class="quem">Convite do jogo atual — quem abrir já entra com o papel certo.</div>' +
+        '<button type="button" data-v8="copiar">' + rotulo + '</button>' +
+        '<p class="mbg-v8-nota">Se ninguém estiver na sala, ela fica guardada por 10 minutos.</p>';
+    }
+  }
+
+  /* ---------- ciclo ---------- */
+  function roda() {
+    try {
+      vigiaDono();
+      painelConvite();
+    } catch (e) { /* a camada nunca derruba o jogo */ }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", roda);
+  else roda();
+  setInterval(roda, 1200);
+  document.addEventListener("click", function () { setTimeout(roda, 300); }, true);
+})();
+</script>
+<script id="mbg-v9">
+
+(function () {
+  "use strict";
+  if (window.__mbgV9) return;
+  window.__mbgV9 = true;
+
+  var PRESETS = {
+    festa:   { nome: "🎉 Festa Rápida", resumo: "3 equipes · 36 casas · 45s · Clássico",
+               modo: "classico", perfil: "justo", casas: "36", tempo: "45", equipes: 3,
+               pesado: true, relampago: true },
+    familia: { nome: "🧸 Família", resumo: "3 equipes · 24 casas · 75s · Infantil",
+               modo: "infantil", perfil: "justo", casas: "24", tempo: "75", equipes: 3,
+               pesado: false, relampago: false },
+    maratona:{ nome: "🏁 Maratona", resumo: "4 equipes · 48 casas · 60s · perfil Maratona",
+               modo: "classico", perfil: "maratona", casas: "48", tempo: "60", equipes: 4,
+               pesado: true, relampago: true }
+  };
+  var PRESET_ATUAL = "";
+
+  /* ---------- utilidades ---------- */
+  function el(sel, raiz) { return (raiz || document).querySelector(sel); }
+  function todos(sel, raiz) { return Array.prototype.slice.call((raiz || document).querySelectorAll(sel)); }
+  function clique(node) { if (node) node.click(); }
+  function tick(ms) { return new Promise(function (r) { setTimeout(r, ms || 40); }); }
+  function cfg() {
+    try { return window.__mimicos && window.__mimicos.getConfig ? window.__mimicos.getConfig() : null; }
+    catch (e) { return null; }
+  }
+  function num(v) { return parseInt(v, 10) || 0; }
+
+  /* ================================================================
+     v9.0 · 1. presets de 1 clique
+     ================================================================ */
+  function montaPresets() {
+    var setup = el("#setupScreen");
+    if (!setup || el("#mbgV9Presets")) return;
+
+    var caixa = document.createElement("div");
+    caixa.id = "mbgV9Presets";
+    caixa.innerHTML =
+      '<h3>Começar rápido</h3>' +
+      '<p class="sub">Um toque escolhe equipes, tabuleiro, tempo e perfil. Dá para ajustar depois.</p>' +
+      '<div class="mbg-v9-fila">' +
+      Object.keys(PRESETS).map(function (k) {
+        var p = PRESETS[k];
+        return '<button type="button" class="mbg-v9-preset" data-v9preset="' + k + '" aria-pressed="false">' +
+               '<b>' + p.nome + '</b><small>' + p.resumo + '</small></button>';
+      }).join("") +
+      '</div>' +
+      '<p id="mbgV9Resumo"></p>' +
+      '<button type="button" id="mbgV9Ajustar">⚙️ Ajustar manualmente</button>' +
+      '<div id="mbgV9Fina"></div>';
+
+    setup.insertBefore(caixa, setup.firstChild);
+
+    // a configuração fina (equipes/modo/tabuleiro) começa recolhida: menos escolhas antes de jogar
+    document.body.classList.add("mbg-v9-simples");
+    var mover = function () {
+      var fina = el("#mbgV9Fina");
+      if (!fina) return;
+      // só entram no "ajustar" os cartões de EQUIPES e de MODO/PERFIL.
+      // o cartão de bônus/conexão fica sempre visível: é onde vive o botão da sala online.
+      ["#teamsConfigList", "#modeSelector", "#boardSizeSelector", "#profileSelector"].forEach(function (sel) {
+        var alvo = el(sel);
+        var card = alvo && alvo.closest("#setupScreen > div");
+        if (card && card.id !== "mbgV9Presets" && card.parentElement !== fina) fina.appendChild(card);
+      });
+    };
+    mover();
+    setTimeout(mover, 600);
+
+    caixa.addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-v9preset]");
+      if (b) { aplicarPreset(b.getAttribute("data-v9preset")); ev.preventDefault(); return; }
+      if (ev.target.closest("#mbgV9Ajustar")) {
+        document.body.classList.toggle("mbg-v9-simples");
+        ev.target.textContent = document.body.classList.contains("mbg-v9-simples")
+          ? "⚙️ Ajustar manualmente" : "▲ Recolher ajustes";
+        ev.preventDefault();
+      }
+    });
+  }
+
+  function chip(sel, attr, valor) {
+    var alvo = null;
+    todos(sel + " [" + attr + "]").forEach(function (b) {
+      if (String(b.getAttribute(attr)) === String(valor)) alvo = b;
+    });
+    if (alvo && alvo.getAttribute("aria-pressed") !== "true") clique(alvo);
+    return !!alvo;
+  }
+
+  async function aplicarPreset(chave) {
+    var p = PRESETS[chave];
+    if (!p) return;
+    PRESET_ATUAL = chave;
+    try {
+      await Promise.all([
+        (async function () { chip("#modeSelector", "data-mode", p.modo); await tick(); })(),
+      ]);
+      await tick(60);
+      chip("#profileSelector", "data-profile", p.perfil);
+      await tick(60);
+      chip("#boardSizeSelector", "data-size", p.casas);
+      await tick(60);
+      chip("#timerDurationSelector", "data-time", p.tempo);
+      await tick(60);
+
+      // equipes: adiciona/remove até chegar no número do preset
+      var lista = el("#teamsConfigList");
+      var atual = lista ? lista.children.length : 2;
+      var voltas = 0;
+      while (atual < p.equipes && voltas < 12) {
+        clique(el("#btnAddTeam")); await tick(60); voltas++;
+        atual = el("#teamsConfigList") ? el("#teamsConfigList").children.length : atual;
+      }
+      while (atual > p.equipes && voltas < 24) {
+        var rem = todos('#teamsConfigList [data-action="remove-team"]').pop();
+        if (!rem || rem.disabled) break;
+        clique(rem); await tick(60); voltas++;
+        atual = el("#teamsConfigList") ? el("#teamsConfigList").children.length : atual;
+      }
+
+      // bônus
+      [["#optBonusHeavy", p.pesado], ["#optBonusSpeed", p.relampago]].forEach(function (par) {
+        var cb = el(par[0]);
+        if (cb && cb.checked !== par[1]) clique(cb);
+      });
+
+      marcarPreset(chave);
+      try { if (window.__mimicos && window.__mimicos.renderSetup) window.__mimicos.renderSetup(); } catch (e) {}
+      atualizaResumo();
+    } catch (e) {
+      /* preset nunca derruba a tela */
+    }
+  }
+
+  function marcarPreset(chave) {
+    todos("[data-v9preset]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-v9preset") === chave));
+    });
+  }
+
+  function atualizaResumo() {
+    var alvo = el("#mbgV9Resumo");
+    if (!alvo) return;
+    var c = cfg();
+    if (!c) { alvo.textContent = ""; return; }
+    var pecas = [
+      (c.teams || []).length + " equipes",
+      c.boardSize + " casas",
+      (c.untimed ? "sem tempo" : c.roundTime + "s"),
+      (window.__mbgV9nomes && window.__mbgV9nomes.modo ? window.__mbgV9nomes.modo(c.mode) : "modo " + c.mode),
+      "perfil " + c.profile
+    ];
+    alvo.textContent = "Vai jogar com: " + pecas.join(" · ");
+  }
+
+  /* ================================================================
+     v9.0 · 2. ferramentas fora do caminho
+     ================================================================ */
+  var FERRAMENTAS = [
+    "open-simulation", "export-csv", "import-csv", "pick-csv",
+    "export-packages-json", "import-packages-json", "pick-packages-json",
+    "save-json", "load-json", "open-tournament", "create-tournament"
+  ];
+
+  function montaFerramentas() {
+    // o app já tem o modal "🧰 Ferramentas": a v9 só garante que nada de técnico
+    // fique competindo com os botões de jogar na superfície principal.
+    recolhe();
+  }
+
+  function recolhe() {
+    var painel = el("#toolsModalPanel");
+    if (!painel) return;
+    var grade = painel.querySelector(".grid") || painel;
+    FERRAMENTAS.forEach(function (acao) {
+      todos('[data-action="' + acao + '"]').forEach(function (b) {
+        if (b.closest("#toolsModal")) return;
+        var cl = document.createElement("button");
+        cl.type = "button";
+        cl.setAttribute("data-action", acao);
+        cl.className = "p-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 " +
+                       "text-left font-bold text-white";
+        cl.textContent = (b.textContent || acao).trim().replace(/\s+/g, " ").slice(0, 42);
+        grade.appendChild(cl);
+        var pai = b.parentElement;
+        b.remove();
+        if (pai && pai.children.length === 0 && pai.tagName === "DIV") pai.style.display = "none";
+      });
+    });
+  }
+
+  /* ================================================================
+     v9.0 · 3. legenda das casas especiais
+     ================================================================ */
+  var EFEITOS = {
+    FREE: ["Escolha Livre", "a equipe escolhe a categoria"],
+    BOOST: ["Impulso", "avança +2 casas"],
+    TRAP: ["Armadilha", "volta −2 casas"],
+    DUEL: ["Duelo 30s", "quem acertar primeiro leva a casa"],
+    SKIP: ["Cansaço", "perde a próxima vez"]
+  };
+
+  function legenda() {
+    var jogo = el("#gameScreen");
+    var host = el("#mbgBoardHost");
+    if (!jogo || !host || host.classList.contains("hidden")) return;
+    var cx = el("#mbgV9Legenda");
+    if (!cx) {
+      cx = document.createElement("div");
+      cx.id = "mbgV9Legenda";
+      (host.parentElement || jogo).appendChild(cx);
+    }
+    var tipos = {};
+    todos("#mbgBoardHost [data-tipo], #mbgBoardHost .casa").forEach(function (c) {
+      var t = c.getAttribute("data-tipo") || "";
+      if (t) tipos[t.toUpperCase()] = true;
+    });
+    var lista = Object.keys(EFEITOS).filter(function (k) { return !Object.keys(tipos).length || tipos[k]; });
+    var html = lista.map(function (k) {
+      return "<span><b>" + EFEITOS[k][0] + "</b>: " + EFEITOS[k][1] + "</span>";
+    }).join("");
+    if (cx.getAttribute("data-html") !== html) {
+      cx.setAttribute("data-html", html);
+      cx.innerHTML = html || "";
+    }
+  }
+
+  /* ================================================================
+     v9.0 · 4. cold start + 5. status sem contradição
+     ================================================================ */
+  var inicioConexao = 0;
+  var avisoForcado = 0;      /* gancho de teste/cold start manual: segura o aviso por alguns segundos */
+  function statusTexto() {
+    var st = el("#onlineStatusText");
+    return st ? (st.textContent || "") : "";
+  }
+  function vigiaConexao() {
+    if (!el("#mbgV9Aviso")) {
+      var av = document.createElement("div");
+      av.id = "mbgV9Aviso";
+      av.innerHTML = '<span id="mbgV9AvisoTexto"></span>';
+      document.body.appendChild(av);
+    }
+    var txt = statusTexto();
+    var mexendo = /conectando|conect(ar|ando)|entrando|aguardando/i.test(txt);
+    var conectado = /conectado\s+[àa]\s+sala/i.test(txt);
+    document.body.classList.toggle("mbg-v9-online", conectado);
+
+    var aviso = el("#mbgV9Aviso");
+    if (avisoForcado && Date.now() - avisoForcado < 6000) {
+      aviso.classList.add("aberto");
+      return;
+    }
+    if (mexendo) {
+      if (!inicioConexao) inicioConexao = Date.now();
+      if (Date.now() - inicioConexao > 3500) {
+        el("#mbgV9AvisoTexto").textContent =
+          "⏳ Acordando o servidor… na primeira vez pode levar até 30 segundos.";
+        aviso.classList.add("aberto");
+      }
+    } else {
+      inicioConexao = 0;
+      aviso.classList.remove("aberto");
+    }
+  }
+  function simulaColdStart() {           /* gancho de teste */
+    inicioConexao = Date.now() - 5000;
+    avisoForcado = Date.now();
+    var av = el("#mbgV9Aviso");
+    if (!av) { vigiaConexao(); av = el("#mbgV9Aviso"); }
+    el("#mbgV9AvisoTexto").textContent =
+      "⏳ Acordando o servidor… na primeira vez pode levar até 30 segundos.";
+    if (av) av.classList.add("aberto");
+    return true;
+  }
+
+  /* ================================================================
+     v9.1 · 6. trava de comando (toque duplo não vale duas vezes)
+     ================================================================ */
+  var ACOES_DE_TURNO = ["success", "fail", "skip", "next-turn", "roll", "reveal", "duel",
+                        "start-duel-timer", "spy-deal", "spy-reveal", "tel-paper-word"];
+  var ultimoToque = {};      /* ação -> {quando, revisao} do último toque aceito */
+  var BLOQUEIOS = 0;
+
+  function revisaoAtual() {
+    try {
+      var st = window.__mimicos && window.__mimicos.getState ? window.__mimicos.getState() : null;
+      return st && typeof st.revision === "number" ? st.revision : null;
+    } catch (e) { return null; }
+  }
+
+  document.addEventListener("click", function (ev) {
+    var alvo = ev.target.closest("[data-action]");
+    if (!alvo) return;
+    var acao = alvo.getAttribute("data-action");
+    if (ACOES_DE_TURNO.indexOf(acao) < 0) return;
+    var agora = Date.now();
+    var rev = revisaoAtual();
+    var ultimo = ultimoToque[acao];
+    // bloqueia só quando o toque anterior NÃO mudou nada (toque duplo de verdade):
+    // se a rodada avançou, o próximo toque vale normalmente
+    if (ultimo && agora - ultimo.quando < 1200 && rev !== null && ultimo.revisao === rev) {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      BLOQUEIOS++;
+      return;
+    }
+    ultimoToque[acao] = { quando: agora, revisao: rev };
+  }, true);
+
+  /* ================================================================
+     v9.1 · 7. commandId + descarte de frame idêntico
+     ================================================================ */
+  var ultimoFrame = { txt: "", quando: 0 };
+  var CONTA = { enviados: 0, repetidos: 0 };
+  function idComando() {
+    return "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+  (function embrulhaSend() {
+    if (!window.WebSocket || !WebSocket.prototype || WebSocket.prototype.__mbgV9) return;
+    var original = WebSocket.prototype.send;
+    WebSocket.prototype.send = function (dados) {
+      try {
+        if (typeof dados === "string" && dados.charAt(0) === "{") {
+          var obj = JSON.parse(dados);
+          if (obj && typeof obj === "object") {
+            var agora = Date.now();
+            var chave = dados;                 // compara o que o app pediu, sem o commandId injetado
+            if (obj.type === "state" && chave === ultimoFrame.txt && agora - ultimoFrame.quando < 400) {
+              CONTA.repetidos++;
+              return;                          // frame idêntico repetido: não sai de novo
+            }
+            ultimoFrame = { txt: chave, quando: agora };
+            if (!obj.commandId) obj.commandId = idComando();
+            CONTA.enviados++;
+            return original.call(this, JSON.stringify(obj));
+          }
+        }
+      } catch (e) { /* se algo falhar, manda o original */ }
+      return original.call(this, dados);
+    };
+    WebSocket.prototype.__mbgV9 = true;
+  })();
+
+  /* ================================================================
+     v9.1 · 8. reconectar na mesma sala
+     ================================================================ */
+  function papelSalvo() {
+    try {
+      var s = JSON.parse(localStorage.getItem("mbg-v7-sala") || "null");
+      if (s && s.role) return s.role;
+    } catch (e) {}
+    return "presenter";
+  }
+  function codigoSalvo() {
+    try {
+      var s = JSON.parse(localStorage.getItem("mbg-v7-sala") || "null");
+      if (s && s.code) return String(s.code).toUpperCase();
+    } catch (e) {}
+    var m = (statusTexto() || "").match(/sala\s+([A-Z0-9]{4,6})/i);
+    return m ? m[1].toUpperCase() : "";
+  }
+  function botaoReconectar() {
+    var av = el("#mbgV9Aviso");
+    if (!av) return;
+    var cod = codigoSalvo();
+    if (!cod || /conectado\s+[àa]\s+sala/i.test(statusTexto())) return;
+    if (el("#mbgV9Reconectar")) return;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.id = "mbgV9Reconectar";
+    b.textContent = "Reconectar à sala " + cod;
+    b.addEventListener("click", function () {
+      location.replace("?room=" + cod + "&role=" + papelSalvo());
+    });
+    av.appendChild(b);
+    av.classList.add("aberto");
+  }
+
+  /* ---------- ciclo ---------- */
+  function roda() {
+    try {
+      montaPresets();
+      montaFerramentas();
+      legenda();
+      vigiaConexao();
+      botaoReconectar();
+      atualizaResumo();
+    } catch (e) { /* a camada nunca derruba o jogo */ }
+  }
+
+  window.__mbgV9api = {
+    preset: aplicarPreset,
+    presets: PRESETS,
+    simulaColdStart: simulaColdStart,
+    conta: function () { return { enviados: CONTA.enviados, repetidos: CONTA.repetidos, bloqueios: BLOQUEIOS }; },
+    ferramentas: function () {
+      recolhe();
+      var b = el('[data-action="open-tools"]');
+      if (b) { b.click(); return true; }
+      return false;
+    }
+  };
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", roda);
+  else roda();
+  setInterval(roda, 1200);
+  document.addEventListener("click", function () { setTimeout(roda, 350); }, true);
+})();
+
+</script>
+<script id="mbg-v92">
+
+(function () {
+  "use strict";
+  if (window.__mbgV92) return;
+  window.__mbgV92 = true;
+
+  /* ================================================================
+     1. contraste (WCAG) — mesma fórmula do documento de especificação
+     ================================================================ */
+  function canais(hex) {
+    var h = String(hex || "").replace("#", "").trim();
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    if (!/^[0-9a-fA-F]{6}$/.test(h)) return null;
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+  function linear(c) { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+  function luminancia(hex) {
+    var c = canais(hex);
+    if (!c) return null;
+    return 0.2126 * linear(c[0]) + 0.7152 * linear(c[1]) + 0.0722 * linear(c[2]);
+  }
+  function contraste(a, b) {
+    var la = luminancia(a), lb = luminancia(b);
+    if (la === null || lb === null) return null;
+    var claro = Math.max(la, lb), escuro = Math.min(la, lb);
+    return (claro + 0.05) / (escuro + 0.05);
+  }
+  function paraHex(c) {
+    return "#" + c.map(function (v) {
+      var s = Math.max(0, Math.min(255, Math.round(v))).toString(16);
+      return s.length === 1 ? "0" + s : s;
+    }).join("");
+  }
+  function mexe(cor, passo) {
+    var c = canais(cor);
+    if (!c) return cor;
+    return paraHex(c.map(function (v) { return v + passo * 255; }));
+  }
+  /** Devolve a cor mais próxima da escolhida que ainda passa em AA (4,5:1) com texto branco.
+   *  A marca é sempre exibida com texto branco (título, botões e barra), então a referência é o branco. */
+  function ajustar(cor, alvo, referencia) {
+    alvo = alvo || 4.5;
+    referencia = referencia || "#ffffff";
+    if (!canais(cor)) return cor;
+    if (contraste(cor, referencia) >= alvo) return cor;
+    var lumRef = luminancia(referencia) || 0;
+    // se a referência é clara, escurece a cor; se é escura, clareia
+    var passo = (lumRef > 0.4) ? -0.05 : 0.05;
+    var atual = cor;
+    for (var i = 0; i < 24; i++) {
+      atual = mexe(atual, passo);
+      if (contraste(atual, referencia) >= alvo) return atual;
+    }
+    return passo < 0 ? "#2b1e6b" : "#ddd6fe";
+  }
+
+  function avisoMarca(texto) {
+    var cx = document.getElementById("mbgV92Marca");
+    if (!cx) {
+      var modal = document.getElementById("brandingModalPanel");
+      if (!modal) return;
+      cx = document.createElement("p");
+      cx.id = "mbgV92Marca";
+      modal.appendChild(cx);
+    }
+    cx.innerHTML = texto;
+    cx.classList.add("aberto");
+  }
+
+  // antes de o app aplicar a marca, os tons passam pela checagem de contraste
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest('[data-action="apply-branding"]');
+    if (!b) return;
+    try {
+      var de = document.getElementById("brandFrom");
+      var ate = document.getElementById("brandTo");
+      if (!de || !ate) return;
+      var novoDe = ajustar(de.value), novoAte = ajustar(ate.value);
+      var mexeu = (novoDe.toLowerCase() !== String(de.value).toLowerCase()) ||
+                  (novoAte.toLowerCase() !== String(ate.value).toLowerCase());
+      if (mexeu) {
+        de.value = novoDe;
+        ate.value = novoAte;
+        avisoMarca("Tom ajustado para manter a leitura: <b>" + novoDe + "</b> e <b>" + novoAte +
+                   "</b> (contraste mínimo 4,5:1). Seu tom original ficava abaixo do mínimo.");
+      } else {
+        avisoMarca("<b>Contraste ok</b> — as duas cores passam em AA com texto branco ou escuro.");
+      }
+    } catch (e) { /* nunca impede aplicar a marca */ }
+  }, true);
+
+  /* ================================================================
+     2. vistas por papel (TV × apresentador)
+     ================================================================ */
+  function papel() {
+    // 1º o link (é o mais explícito), 2º o texto do status, 3º o localStorage
+    // (o localStorage é do navegador inteiro — duas abas no mesmo aparelho se confundiriam)
+    var q = (location.search || "").match(/role=([a-z]+)/i);
+    if (q) return q[1].toLowerCase();
+    var st = (document.getElementById("onlineStatusText") || {}).textContent || "";
+    if (/como TV/i.test(st) || /espectador/i.test(st)) return "tv";
+    if (/apresentador/i.test(st)) return "presenter";
+    try {
+      var s = JSON.parse(localStorage.getItem("mbg-v7-sala") || "null");
+      if (s && s.role) return String(s.role);
+    } catch (e) {}
+    return "";
+  }
+  function vistas() {
+    var p = papel();
+    var naTv = p === "tv" || p === "spectator" || p === "viewer";
+    document.body.classList.toggle("mbg-v92-tv", naTv);
+    document.body.classList.toggle("mbg-v92-apresentador", p === "presenter");
+  }
+
+  /* ================================================================
+     3. reiniciar baralho mantendo o placar
+     ================================================================ */
+  function estado() {
+    try { return window.__mimicos && window.__mimicos.getState ? window.__mimicos.getState() : null; }
+    catch (e) { return null; }
+  }
+  function limparBaralho() {
+    var st = estado();
+    if (!st) return false;
+    st.usedWords = {};
+    if (st.concept && typeof st.concept === "object") st.concept.usedWords = {};
+    try { window.__mimicos.persist && window.__mimicos.persist(); } catch (e) {}
+    try { window.__mimicos.renderGame && window.__mimicos.renderGame(); } catch (e) {}
+    try { window.__mimicos.saveSnapshot && window.__mimicos.saveSnapshot(); } catch (e) {}
+    evento("baralho_reiniciado");
+    return true;
+  }
+
+  function botaoBaralho() {
+    var painel = document.getElementById("toolsModalPanel");
+    if (!painel || document.getElementById("mbgV92Baralho")) return;
+    var grade = painel.querySelector(".grid") || painel;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.id = "mbgV92Baralho";
+    b.textContent = "♻️ Reiniciar palavras (o placar continua)";
+    b.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      var confirma = function () { limparBaralho(); };
+      try {
+        if (window.__mbgx && window.__mbgx.confirmar) {
+          window.__mbgx.confirmar({
+            titulo: "Reiniciar as palavras?",
+            texto: "O baralho volta ao começo (as palavras já usadas podem sair de novo). " +
+                   "O placar e a rodada continuam exatamente onde estão.",
+            ok: "Reiniciar palavras",
+            cancelar: "Deixar como está",
+            perigo: false
+          }).then(function (sim) { if (sim) confirma(); });
+          return;
+        }
+      } catch (e) {}
+      confirma();
+    });
+    grade.appendChild(b);
+  }
+
+  /* ================================================================
+     4. telemetria leve (sem texto, sem nome, sem palavra)
+     ================================================================ */
+  var VERSAO = (document.querySelector('meta[name="mbg-versao"]') || {}).content || "v9.2";
+  var inicioTurno = 0;
+  var primeiroTurnoEnviado = false;
+
+  function evento(tipo, extra) {
+    try {
+      if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
+      if (!/^https?:$/.test(location.protocol)) return;
+      var corpo = { tipo: String(tipo).slice(0, 40), versao: String(VERSAO).slice(0, 40) };
+      if (extra) {
+        Object.keys(extra).slice(0, 6).forEach(function (k) {
+          var v = extra[k];
+          if (typeof v === "number" && isFinite(v)) corpo[k] = Math.round(v);
+          else if (typeof v === "string") corpo[k] = v.slice(0, 30);
+        });
+      }
+      var dados = JSON.stringify(corpo);
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon("/evento", new Blob([dados], { type: "application/json" }));
+      } else {
+        fetch("/evento", { method: "POST", headers: { "Content-Type": "application/json" }, body: dados,
+                           keepalive: true }).catch(function () {});
+      }
+    } catch (e) { /* telemetria nunca atrapalha o jogo */ }
+  }
+
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-action]");
+    if (!b) return;
+    var acao = b.getAttribute("data-action");
+    if (acao === "start-game") {
+      inicioTurno = Date.now();
+      primeiroTurnoEnviado = false;
+    } else if (acao === "roll" && inicioTurno && !primeiroTurnoEnviado) {
+      primeiroTurnoEnviado = true;
+      evento("primeiro_turno", { ms: Date.now() - inicioTurno });
+    } else if (acao === "restart") {
+      evento("reinicio_de_partida");
+    }
+  }, true);
+
+  /* ---------- ciclo ---------- */
+  function roda() {
+    try {
+      vistas();
+      botaoBaralho();
+    } catch (e) { /* a camada nunca derruba o jogo */ }
+  }
+
+  window.__mbgV92api = {
+    contraste: contraste,
+    ajustar: ajustar,
+    limparBaralho: limparBaralho,
+    evento: evento,
+    papel: papel,
+    versao: VERSAO
+  };
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", roda);
+  else roda();
+  setInterval(roda, 1200);
+  document.addEventListener("click", function () { setTimeout(roda, 350); }, true);
+})();
+
+</script>
 </body>
 </html>
