@@ -134,6 +134,7 @@ class Sala:
         self.config: dict | None = None
         self.revisao = 0
         self.pato: dict | None = None
+        self.ia: dict | None = None          # v11: tabuleiro do Imagem & Ação para a TV
         self.tel: dict | None = None
         self.tel_dono: str | None = None
         # --- v8: sala que não cai ---
@@ -244,6 +245,8 @@ class Sala:
             await cli.enviar({"type": "tel-state", "tel": self.tel, "forPlayer": None})
         if self.pato:
             await cli.enviar({"type": "pato-state", "pato": self.pato})
+        if self.ia:
+            await cli.enviar({"type": "ia", "ia": self.ia})
 
     async def avisar_apresentador(self) -> None:
         pres = self.clientes.get(self.apresentador or "")
@@ -411,6 +414,14 @@ async def ws_handler(request: web.Request) -> web.WebSocketResponse:
                 for outro in list(sala.clientes.values()):
                     if outro.id != cli.id:
                         await outro.enviar({"type": "pato-state", "pato": sala.pato})
+                continue
+
+            if tipo == "ia":
+                # v11: o celular manda o tabuleiro; a TV (papel "tv") só assiste
+                sala.ia = dados.get("ia")
+                for outro in list(sala.clientes.values()):
+                    if outro.id != cli.id:
+                        await outro.enviar({"type": "ia", "ia": sala.ia})
                 continue
 
             if tipo == "reaction":
