@@ -573,6 +573,43 @@ footer{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
   header button,header [data-action]{min-width:42px !important;min-height:44px !important}
 }
 </style>
+<style id="mbg-v7">
+/* ---------- v7 · contraste (WCAG AA) ---------- */
+.text-slate-500,.text-slate-600{color:#94a3b8 !important}      /* 3,75 e 2,36 -> 6,96 */
+.bg-indigo-500{background-color:#4f46e5 !important}            /* branco: 4,47 -> 6,29 */
+.bg-purple-500{background-color:#7c3aed !important}            /* branco: 3,96 -> 5,24 */
+.bg-emerald-600{background-color:#047857 !important}           /* branco: 3,77 -> 5,02 */
+
+/* ---------- v7 · rótulos dos ícones ---------- */
+button[data-concept-icon]{min-height:72px}
+button[data-concept-icon] span,button[data-concept-icon] div{font-size:12px !important;line-height:1.15}
+
+/* ---------- v7 · modo telão ---------- */
+body[data-view="tv"] #conceptScreen,
+body[data-view="tv"] #gameScreen,
+body[data-view="tv"] #telScreen,
+body[data-view="tv"] #patoScreen{zoom:1.28}
+body[data-view="tv"] button[data-concept-icon]{min-height:92px}
+body[data-view="tv"] button[data-concept-icon] span,
+body[data-view="tv"] button[data-concept-icon] div{font-size:15px !important}
+.mbg-v7-oculto{display:none !important}
+
+/* ---------- v7 · tema claro também no que tem cor cravada ---------- */
+html[data-theme="light"] .mbg-hero{background:#efe9ff !important;border-color:#d3c6f5 !important}
+html[data-theme="light"] .mbg-hero .mbg-hero-sub,
+html[data-theme="light"] .mbg-hero h1,
+html[data-theme="light"] .mbg-hero p,
+html[data-theme="light"] .mbg-hero .text-slate-300,
+html[data-theme="light"] .mbg-hero .text-slate-400{color:#241a44 !important}
+html[data-theme="light"] .mbg-hero .mbg-v7-veu{background:rgba(255,255,255,.55) !important}
+
+/* ---------- v7 · painel online ---------- */
+#onlineJoinUrl{display:none !important}
+.mbg-v7-copiar{display:inline-flex;align-items:center;gap:6px;margin:10px auto 0;padding:9px 14px;
+  border-radius:10px;background:#4f46e5;color:#fff;border:0;font-size:13px;font-weight:800;
+  font-family:inherit;cursor:pointer;touch-action:manipulation}
+.mbg-v7-copiar:active{transform:scale(.97)}
+</style>
 </head>
 <body class="min-h-screen flex flex-col text-slate-100 selection:bg-indigo-500 selection:text-white" data-untimed="false" data-view="single">
 <noscript><div class="mx-auto max-w-5xl px-4 py-3 text-sm font-bold text-amber-200 bg-amber-950/60 border border-amber-500/40 rounded-xl">Ative o JavaScript para jogar Modo Bagunça.</div></noscript>
@@ -2614,5 +2651,325 @@ return sync(),r},api.__contadorPatched=!0}}catch(e){}}()
   };
 })();
 </script>
-</body>
+<script id="mbg-v7">
+/* ============================================================
+   Modo Bagunça — camada v7 (aditiva)
+   Não substitui nada do app: só corrige textos, contraste de
+   leitura, rótulos, o painel do QR e o modo telão da TV.
+   ============================================================ */
+(function () {
+  "use strict";
+  if (window.__mbgV7) return;
+  window.__mbgV7 = true;
+
+  var JOGOS = 4;
+  // botões que só o aparelho do apresentador deve mostrar
+  var ACOES_DO_APRESENTADOR = [
+    "Sortear carta", "Trocar carta", "Acertou", "Passou", "Limpar pistas", "Trocas", "Equipes"
+  ];
+
+  function texto(el) { return el ? (el.textContent || "").trim() : ""; }
+
+  function salaAtual() {
+    var st = document.getElementById("onlineStatusText");
+    var t = st ? (st.textContent || "") : "";
+    var m = t.match(/sala\s+([A-Z0-9]{4,6})/i);
+    return (m && /conectado\s+[àa]\s+sala/i.test(t)) ? m[1].toUpperCase() : null;
+  }
+
+  /* ---------- 1. textos da marca ---------- */
+  function assinatura(sala) {
+    return "A FESTA É AQUI! • " + JOGOS + " jogos • " + (sala ? "Sala " + sala + " · online" : "Offline");
+  }
+  function rotuloRodape(sala) {
+    return "Modo Bagunça • " + JOGOS + " jogos • " + (sala ? "Sala " + sala + " · online" : "Offline");
+  }
+
+  function trocaJogos(raiz) {
+    var nos = (raiz || document.body).querySelectorAll("*");
+    for (var i = 0; i < nos.length; i++) {
+      var el = nos[i];
+      if (el.children.length || el.tagName === "SCRIPT" || el.tagName === "STYLE") continue;
+      var t = el.textContent;
+      if (t && t.indexOf("5 jogos") !== -1) el.textContent = t.split("5 jogos").join(JOGOS + " jogos");
+    }
+  }
+
+  function atualizaSala() {
+    var sala = salaAtual();
+
+    // o app reescreve esses textos ao trocar de tela: reaplicar sempre que divergir
+    // (comparar antes de escrever evita repintura à toa)
+    var rodape = document.getElementById("brandFooter");
+    var alvoRodape = rotuloRodape(sala);
+    if (rodape && texto(rodape) !== alvoRodape) rodape.textContent = alvoRodape;
+
+    var cabecalho = document.querySelectorAll("header p");
+    var alvoCabecalho = assinatura(sala);
+    for (var i = 0; i < cabecalho.length; i++) {
+      if (/jogos|FESTA É AQUI/i.test(texto(cabecalho[i])) && texto(cabecalho[i]) !== alvoCabecalho) {
+        cabecalho[i].textContent = alvoCabecalho;
+      }
+    }
+
+    var etiquetas = document.querySelectorAll("span");
+    for (var j = 0; j < etiquetas.length; j++) {
+      var t = texto(etiquetas[j]);
+      if (t === "Offline" || t === "Offline • local") {
+        etiquetas[j].textContent = sala ? "Sala " + sala + " · online" : t;
+      } else if (/^Sala [A-Z0-9]{4,6}( · online)?$/.test(t) && !sala) {
+        etiquetas[j].textContent = "Offline";
+      }
+    }
+  }
+
+  /* ---------- 2. tema por data-theme ---------- */
+  function luminancia(cor) {
+    var m = (cor || "").match(/rgba?\((\d+)[,\s]+(\d+)[,\s]+(\d+)/);
+    if (!m) return 0;
+    return (0.2126 * +m[1] + 0.7152 * +m[2] + 0.0722 * +m[3]) / 255;
+  }
+  function sincronizaTema() {
+    var claro = luminancia(getComputedStyle(document.body).backgroundColor) > 0.55;
+    var alvo = claro ? "light" : "dark";
+    if (document.documentElement.dataset.theme !== alvo) {
+      document.documentElement.dataset.theme = alvo;
+    }
+  }
+
+  /* ---------- 3. modo telão ---------- */
+  function modoTelao() {
+    var ehTV = document.body.dataset.view === "tv";
+    var botoes = document.querySelectorAll("button");
+    for (var i = 0; i < botoes.length; i++) {
+      var b = botoes[i];
+      var t = texto(b);
+      if (!t || t.length > 24) continue;
+      var acao = false;
+      for (var k = 0; k < ACOES_DO_APRESENTADOR.length; k++) {
+        if (t.indexOf(ACOES_DO_APRESENTADOR[k]) !== -1) { acao = true; break; }
+      }
+      if (!acao) continue;
+      b.classList.toggle("mbg-v7-oculto", ehTV);
+      var pai = b.parentElement;
+      if (ehTV && pai && pai.children.length > 1) {
+        var todasAcoes = true;
+        for (var c = 0; c < pai.children.length; c++) {
+          var irmao = pai.children[c];
+          if (irmao.tagName !== "BUTTON" || irmao.classList.contains("mbg-v7-oculto") === false) {
+            var irmaoAcao = false;
+            var ti = texto(irmao);
+            for (var m = 0; m < ACOES_DO_APRESENTADOR.length; m++) {
+              if (ti.indexOf(ACOES_DO_APRESENTADOR[m]) !== -1) { irmaoAcao = true; break; }
+            }
+            if (!irmaoAcao) { todasAcoes = false; break; }
+          }
+        }
+        pai.classList.toggle("mbg-v7-oculto", todasAcoes);
+      }
+    }
+  }
+
+  /* ---------- 4. painel do QR: link copiável ---------- */
+  function painelQR() {
+    var url = document.getElementById("onlineJoinUrl");
+    if (!url) return;
+    if (document.getElementById("mbgV7Copiar")) return;
+    var botao = document.createElement("button");
+    botao.type = "button";
+    botao.id = "mbgV7Copiar";
+    botao.className = "mbg-v7-copiar";
+    botao.textContent = "📋 Copiar link da sala";
+    botao.addEventListener("click", function () {
+      var link = (url.textContent || "").trim();
+      var feito = function () {
+        botao.textContent = "✅ Link copiado";
+        setTimeout(function () { botao.textContent = "📋 Copiar link da sala"; }, 2200);
+      };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(link).then(feito, feito);
+        } else {
+          var area = document.createElement("textarea");
+          area.value = link; document.body.appendChild(area); area.select();
+          document.execCommand("copy"); area.remove(); feito();
+        }
+      } catch (e) { feito(); }
+    });
+    url.parentElement.appendChild(botao);
+  }
+
+  /* ---------- 5. um título só na escolha do jogo ---------- */
+  function titulosRepetidos() {
+    var alvos = ["Qual vai ser a brincadeira?", "Escolha um jogo e chame a turma."];
+    var nos = document.querySelectorAll("h1,h2,h3,p,div");
+    for (var i = 0; i < nos.length; i++) {
+      var el = nos[i];
+      if (el.children.length) continue;
+      var t = texto(el);
+      if (alvos.indexOf(t) !== -1) el.classList.add("mbg-v7-oculto");
+    }
+  }
+
+
+  /* ---------- 6. diário de bordo (erro que não some calado) ---------- */
+  var DIAG_CHAVE = "mbg-v7-diag";
+
+  function lerDiag() {
+    try { var l = JSON.parse(localStorage.getItem(DIAG_CHAVE) || "[]"); return Array.isArray(l) ? l : []; }
+    catch (e) { return []; }
+  }
+  function gravaDiag(tipo, msg) {
+    try {
+      var lista = lerDiag();
+      lista.push({ q: new Date().toISOString(), t: tipo, m: String(msg == null ? "" : msg).slice(0, 300) });
+      while (lista.length > 20) lista.shift();
+      localStorage.setItem(DIAG_CHAVE, JSON.stringify(lista));
+    } catch (e) { /* sem espaço: silêncio proposital */ }
+  }
+  function instrumenta() {
+    if (window.__mbgV7Diag) return;
+    window.__mbgV7Diag = true;
+    window.addEventListener("error", function (ev) {
+      gravaDiag("erro", (ev.message || "") + " @" + String(ev.filename || "").split("/").pop() + ":" + (ev.lineno || ""));
+    });
+    window.addEventListener("unhandledrejection", function (ev) {
+      var r = ev.reason;
+      gravaDiag("promessa", (r && r.message) || r);
+    });
+    var original = console.error;
+    console.error = function () {
+      try { gravaDiag("console", Array.prototype.slice.call(arguments).join(" ")); } catch (e) {}
+      return original.apply(console, arguments);
+    };
+  }
+  function textoDiag() {
+    var versao = "-";
+    try {
+      if (window.caches && document.documentElement.dataset.mbgVersao) versao = document.documentElement.dataset.mbgVersao;
+    } catch (e) {}
+    var linhas = [
+      "Modo Bagunça v7 — diagnóstico",
+      "quando: " + new Date().toISOString(),
+      "versão: " + versao,
+      "tela: " + (location.pathname.split("/").pop() || "-") + (location.search || ""),
+      "papel: " + (document.body.dataset.view || "?"),
+      "sala: " + (salaAtual() || "-"),
+      "aparelho: " + navigator.userAgent,
+      "modo: " + (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches ? "instalado" : "navegador"),
+      "erros guardados: " + lerDiag().length
+    ];
+    var lista = lerDiag();
+    for (var i = 0; i < lista.length; i++) {
+      linhas.push(" · " + String(lista[i].q).slice(11, 19) + " " + lista[i].t + ": " + lista[i].m);
+    }
+    return linhas.join("\n");
+  }
+  function botaoDiag() {
+    if (document.getElementById("mbgV7Diag")) return;
+    var candidatos = document.querySelectorAll('div,section,[role="dialog"]');
+    var alvo = null;
+    for (var i = 0; i < candidatos.length; i++) {
+      var m = candidatos[i];
+      if (!m.offsetParent || !m.querySelector("textarea")) continue;
+      if (!/feedback/i.test(m.textContent || "")) continue;
+      alvo = m;
+    }
+    if (!alvo) return;
+    var botao = document.createElement("button");
+    botao.type = "button";
+    botao.id = "mbgV7Diag";
+    botao.className = "mbg-v7-copiar";
+    botao.textContent = "🧾 Copiar diagnóstico (" + lerDiag().length + ")";
+    botao.addEventListener("click", function () {
+      var dados = textoDiag();
+      var feito = function () { botao.textContent = "✅ Diagnóstico copiado"; };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(dados).then(feito, feito);
+        else {
+          var area = document.createElement("textarea");
+          area.value = dados; document.body.appendChild(area); area.select();
+          document.execCommand("copy"); area.remove(); feito();
+        }
+      } catch (e) { feito(); }
+    });
+    alvo.appendChild(botao);
+  }
+
+  /* ---------- 7. voltar para a sala depois de recarregar ---------- */
+  var SALA_CHAVE = "mbg-v7-sala";
+  var PAPEIS = { "apresentador": "presenter", "tv": "tv", "jogador": "player", "espectador": "spectator" };
+
+  function lerSalaSalva() {
+    try { return JSON.parse(localStorage.getItem(SALA_CHAVE) || "null"); } catch (e) { return null; }
+  }
+  function gravaSalaSalva(codigo, papel) {
+    try { localStorage.setItem(SALA_CHAVE, JSON.stringify({ code: codigo, role: papel, quando: Date.now() })); } catch (e) {}
+  }
+  function apagaSalaSalva() { try { localStorage.removeItem(SALA_CHAVE); } catch (e) {} }
+
+  function vigiaSala() {
+    var st = document.getElementById("onlineStatusText");
+    var t = st ? (st.textContent || "") : "";
+    var m = t.match(/sala\s+([A-Z0-9]{4,6})\s+como\s+([A-Za-zÀ-ú]+)/i);
+    if (m) {
+      var codigo = m[1].toUpperCase();
+      var papel = PAPEIS[m[2].toLowerCase()] || "spectator";
+      var atual = lerSalaSalva();
+      if (!atual || atual.code !== codigo || atual.role !== papel) gravaSalaSalva(codigo, papel);
+      return;
+    }
+    if (/n[ãa]o encontrada|saiu da sala|voc[êe] saiu/i.test(t)) apagaSalaSalva();
+  }
+
+  function voltaParaSala() {
+    if (location.search.indexOf("room=") !== -1) return;      // o app já entra sozinho pelo link
+    var salva = lerSalaSalva();
+    if (!salva || !salva.code) return;
+    if (Date.now() - (salva.quando || 0) > 12 * 3600 * 1000) { apagaSalaSalva(); return; }
+    setTimeout(function () {
+      var st = document.getElementById("onlineStatusText");
+      // cuidado: o texto padrão é "Não conectado" e também casa com /conectado/
+      if (st && /conectado\s+[àa]\s+sala/i.test(st.textContent || "")) return;
+      gravaDiag("sala", "voltando para " + salva.code + " como " + salva.role);
+      location.replace(location.pathname + "?room=" + encodeURIComponent(salva.code) +
+                       "&role=" + encodeURIComponent(salva.role || "spectator"));
+    }, 2600);
+  }
+
+  function roda() {
+    try {
+      sincronizaTema();
+      modoTelao();
+      atualizaSala();
+      painelQR();
+      titulosRepetidos();
+      vigiaSala();
+      botaoDiag();
+    } catch (e) { /* camada nunca derruba o jogo */ }
+  }
+
+  function inicia() {
+    instrumenta();
+    voltaParaSala();
+    try { trocaJogos(document.body); } catch (e) {}
+    // "sair da sala" é intenção explícita: não volta sozinho depois
+    document.addEventListener("click", function (ev) {
+      var alvo = ev.target;
+      while (alvo && alvo !== document.body) {
+        if (alvo.dataset && alvo.dataset.action === "online-leave") { apagaSalaSalva(); break; }
+        alvo = alvo.parentElement;
+      }
+    }, true);
+    roda();
+    setInterval(roda, 900);                       // acompanha troca de tema/papel/sala
+    document.addEventListener("click", function () { setTimeout(roda, 250); }, true);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", inicia);
+  else inicia();
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6c2a0c89a16caeb',t:'MTc5NzY0MzY4MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6c2a0c89a16caeb',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
