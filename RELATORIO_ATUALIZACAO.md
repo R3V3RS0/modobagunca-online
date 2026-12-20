@@ -17,7 +17,7 @@ A atualização foi preparada localmente para importação como **Render Bluepri
 
 ## Verificações executadas
 
-- **5 testes automatizados passaram.**
+- **6 testes automatizados passaram** na revisão mais recente (o relatório de teste detalhado está em `RELATORIO_TESTE_COMPLETO.md`).
 - `python -m py_compile servidor.py` passou.
 - Os 14 blocos JavaScript inline passaram em `node --check`.
 - `git diff --check` passou.
@@ -60,6 +60,10 @@ O Render documenta essas limitações em [Deploy for Free](https://render.com/do
 
 - `servidor.py`
 - `render.yaml`
-- `tests/test_server_security.py` (novo)
+- `index.html` (correção Pato Espião, contagem de jogos/perguntas, build)
+- `sw.js` (versão de cache atualizada)
+- `manifest.webmanifest` (descrição dos seis jogos)
+- `tests/test_server_security.py` (teste de regressão incluído)
+- `RELATORIO_TESTE_COMPLETO.md` (novo relatório da rodada de testes)
 
 O restante do projeto e os ícones foram mantidos. O pacote completo está em `modobagunca-atualizado.zip`.
