@@ -2,7 +2,7 @@
 # Após importar este Blueprint, configure domínio/custom domain se necessário.
 services:
   - type: web
-    name: modobagunca-online
+    name: modobagunca-v25-lite
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt && python -m unittest discover -s tests -v && python -m py_compile servidor.py
