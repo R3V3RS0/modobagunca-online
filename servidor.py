@@ -514,7 +514,7 @@ async def ws_handler(request: web.Request) -> web.WebSocketResponse:
 # --------------------------------------------------------------------- http
 async def healthz(request: web.Request) -> web.Response:
     """Health check ligero para el balanceador de Render."""
-    return web.json_response({"ok": True, "service": "modobagunca-online"},
+    return web.json_response({"ok": True, "service": "modobagunca-v25-lite"},
                              headers={"Cache-Control": "no-store"})
 
 
