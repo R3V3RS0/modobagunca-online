@@ -18,11 +18,13 @@ O site publicado em hospedagem estática serve o jogo inteiro OFFLINE; este arqu
 """
 import asyncio
 import base64
+import gzip
 import io
 import json
 import html
 import os
 import random
+import re
 import secrets
 import socket
 import string
@@ -516,8 +518,40 @@ async def healthz(request: web.Request) -> web.Response:
                              headers={"Cache-Control": "no-store"})
 
 
+_GZIP_CACHE: dict[str, tuple[int, int, bytes]] = {}
+
+
+def aceita_gzip(request: web.Request) -> bool:
+    """Respeita Accept-Encoding, incluindo gzip;q=0."""
+    for item in request.headers.get("Accept-Encoding", "").lower().split(","):
+        partes = [parte.strip() for parte in item.split(";")]
+        if partes[0] == "gzip":
+            try:
+                return float(partes[1].split("=", 1)[1]) > 0 if len(partes) > 1 else True
+            except (ValueError, IndexError):
+                return True
+    return False
+
+
+def gzip_arquivo(alvo: Path) -> bytes:
+    """Comprime e mantém em memória a versão gzip dos ativos textuais."""
+    stat = alvo.stat()
+    chave = str(alvo)
+    guardado = _GZIP_CACHE.get(chave)
+    if guardado and guardado[:2] == (stat.st_mtime_ns, stat.st_size):
+        return guardado[2]
+    comprimido = gzip.compress(alvo.read_bytes(), compresslevel=6, mtime=0)
+    _GZIP_CACHE[chave] = (stat.st_mtime_ns, stat.st_size, comprimido)
+    return comprimido
+
+
 async def index(request: web.Request) -> web.StreamResponse:
-    return web.FileResponse(RAIZ / "index.html", headers={"Cache-Control": "no-cache"})
+    alvo = RAIZ / "index.html"
+    headers = {"Cache-Control": "no-cache", "Vary": "Accept-Encoding"}
+    if aceita_gzip(request):
+        return web.Response(body=gzip_arquivo(alvo), content_type="text/html", charset="utf-8",
+                            headers={**headers, "Content-Encoding": "gzip"})
+    return web.FileResponse(alvo, headers=headers)
 
 
 async def ws_config(request: web.Request) -> web.Response:
@@ -550,13 +584,15 @@ def _marca_index() -> str:
 
 
 def _sw_arquivo_unico() -> str:
-    """Service worker para a versão de arquivo único (Render).
-
-    O jogo inteiro vive dentro de index.html, então basta guardar essa página.
-    Sala (WebSocket), telemetria e feedback nunca passam pelo cache.
-    """
+    """Service worker de fallback, com a página e os CSS/JS versionados essenciais."""
+    try:
+        html_index = (RAIZ / "index.html").read_text(encoding="utf-8")
+        ativos = re.findall(r'(?:src|href)="(/assets/(?:js|css)/[^\"]+)"', html_index)
+    except OSError:
+        ativos = []
+    essenciais = json.dumps(["/", "/index.html", *ativos], ensure_ascii=False)
     return f"""const CACHE = "mbg-nuvem-{_marca_index()}";
-const ESSENCIAIS = ["/", "/index.html"];
+const ESSENCIAIS = {essenciais};
 
 self.addEventListener("install", (e) => {{
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ESSENCIAIS)).then(() => self.skipWaiting()));
@@ -906,6 +942,7 @@ async def fb_csv(request: web.Request) -> web.Response:
 def criar_app() -> web.Application:
     app = web.Application()
     app.router.add_get("/", index)
+    app.router.add_get("/index.html", index)
     app.router.add_get("/healthz", healthz)
     app.router.add_get("/ws", ws_handler)
     app.router.add_get("/ws-config.json", ws_config)
@@ -927,8 +964,16 @@ def criar_app() -> web.Application:
             raise web.HTTPNotFound()
         if not alvo.is_file():
             raise web.HTTPNotFound()
-        if alvo.suffix in {".png", ".webp", ".jpg", ".gif", ".woff2"}:
-            return web.FileResponse(alvo, headers={"Cache-Control": "public, max-age=86400"})
+        if alvo.suffix in {".js", ".css"}:
+            # Assets gerados pelo build têm hash no nome; o URL muda quando o conteúdo muda.
+            cache = "public, max-age=31536000, immutable"
+            headers = {"Cache-Control": cache, "Vary": "Accept-Encoding"}
+            if aceita_gzip(request):
+                return web.Response(body=gzip_arquivo(alvo), content_type="text/javascript" if alvo.suffix == ".js" else "text/css",
+                                    headers={**headers, "Content-Encoding": "gzip"})
+            return web.FileResponse(alvo, headers=headers)
+        if alvo.suffix in {".png", ".webp", ".jpg", ".jpeg", ".gif", ".svg", ".woff2"}:
+            return web.FileResponse(alvo, headers={"Cache-Control": "public, max-age=31536000, immutable"})
         return web.FileResponse(alvo, headers={"Cache-Control": "no-cache"})
 
     app.router.add_get("/{caminho:.+}", estatico)
