@@ -39,7 +39,8 @@ A melhora de tamanho da página principal é direta. O ganho no tempo percebido 
 - `node --check` em cada arquivo JavaScript externo e no `sw.js`: passou.
 - `git diff --check`: passou.
 - Chromium: página inicial e Nem a Pato carregaram sem erros JavaScript nem requisições falhas.
-- Chromium: sala QR criada; jogador entrou, aumentou o palpite e enviou; o apresentador recebeu o valor.
+- Viewports de 360, 390, 768 e 1440 px: sem overflow horizontal na página inicial.
+- Pacote extraído do ZIP: sala QR criada; jogador entrou, aumentou o palpite e enviou; o apresentador recebeu o valor.
 - Chromium: service worker instalado, navegador ficou offline e página recarregou; o núcleo do jogo continuou disponível.
 
 ## Limites e notas
