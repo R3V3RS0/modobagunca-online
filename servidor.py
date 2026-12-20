@@ -175,7 +175,7 @@ class Sala:
 
     def papel_do_convite(self) -> str:
         """Papel que o QR/link entrega: no Telestrations o convidado desenha, nos outros assiste."""
-        return "player" if self.jogo == "telestrations" else "spectator"
+        return "player" if self.jogo in {"telestrations", "pato"} else "spectator"
 
     def registrar_jogo(self, config=None, estado=None) -> None:
         """Descobre o jogo atual (config.gameKind) para o convite sair com o papel certo."""
@@ -231,6 +231,7 @@ class Sala:
                 "type": "created" if cli.papel == "presenter" else "joined",
                 "code": self.codigo,
                 "role": cli.papel,
+                "game": self.jogo,
                 "joinUrl": url,
                 "qrApi": qr_data_uri(url),
                 "clientId": cli.id,
@@ -330,6 +331,9 @@ async def ws_handler(request: web.Request) -> web.WebSocketResponse:
             if tipo == "create":
                 limpa_salas_orfas()
                 sala = Sala(novo_codigo(), base_da_requisicao(request))
+                jogo = dados.get("gameKind")
+                if isinstance(jogo, str) and jogo in {"telestrations", "pato", "mimicos", "concept"}:
+                    sala.jogo = jogo
                 SALAS[sala.codigo] = sala
                 ev_conta("sala_criada")
                 await sala.entrar(cli, "presenter", dados.get("name", "Apresentador"))
@@ -432,10 +436,36 @@ async def ws_handler(request: web.Request) -> web.WebSocketResponse:
             if tipo == "pato-state":
                 if cli.id != sala.apresentador:
                     continue
+                jogo_anterior = sala.jogo
+                sala.registrar_jogo({"gameKind": "pato"}, dados.get("pato"))
                 sala.pato = dados.get("pato")
+                if jogo_anterior != sala.jogo:
+                    url = f"{sala.base_url}?room={sala.codigo}&role={sala.papel_do_convite()}"
+                    await cli.enviar({"type": "invite-updated", "game": sala.jogo,
+                                      "joinUrl": url, "qrApi": qr_data_uri(url)})
                 for outro in list(sala.clientes.values()):
                     if outro.id != cli.id:
                         await outro.enviar({"type": "pato-state", "pato": sala.pato})
+                continue
+
+            if tipo == "pato-action":
+                action = dados.get("action")
+                if cli.papel != "player" or sala.jogo != "pato" or not isinstance(action, dict):
+                    await cli.enviar({"type": "error", "message": "Ação online de Nem a Pato inválida."})
+                    continue
+                kind = action.get("type")
+                player = action.get("player")
+                value = action.get("value")
+                if (kind not in {"bid", "challenge", "guess"} or
+                    not isinstance(player, int) or isinstance(player, bool) or player < 0 or player > 11 or
+                    (kind in {"bid", "guess"} and (not isinstance(value, int) or isinstance(value, bool) or value < 0 or value > 999_999_999))):
+                    await cli.enviar({"type": "error", "message": "Palpite inválido. Confira e tente novamente."})
+                    continue
+                apresentador = sala.clientes.get(sala.apresentador or "")
+                if apresentador:
+                    await apresentador.enviar({"type": "pato-action", "action": {"type": kind, "player": player, "value": value}})
+                else:
+                    await cli.enviar({"type": "error", "message": "O apresentador não está conectado."})
                 continue
 
             if tipo == "ia":
@@ -910,8 +940,8 @@ def anuncia_chave_feedback() -> None:
     try:
         k = fb_chave()
         if k:
-            print(f"  feedbacks: http://localhost:{PORTA}/feedback?chave={k}")
-            print(f"  pasta     : dados/feedback/")
+            print("  feedback: chave configurada; mantida fora dos logs")
+            print("  pasta   : dados/feedback/ (ou MBG_CHAVE no ambiente)")
             print("=" * 58)
     except Exception:
         pass

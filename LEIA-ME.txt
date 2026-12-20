@@ -1,0 +1,31 @@
+ALTERAÇÕES: NEM A PATO ONLINE COM QR + MODO LOCAL SEM TECLADO
+
+Este pacote contém três arquivos modificados do projeto:
+- index.html
+- servidor.py
+- tests/test_server_security.py
+
+NÃO contém dados locais, chaves, senhas ou tokens.
+O commit pronto nesta versão é: a745492
+
+COMO APLICAR PELO CELULAR (usando GitHub Codespaces)
+
+1. Baixe este ZIP no celular.
+2. Abra github.com no navegador e entre na sua conta.
+3. Abra o repositório R3V3RS0/modobagunca-online.
+4. Procure o botão Code e abra a aba Codespaces.
+5. Se houver um Codespace disponível, abra-o. Se não houver, toque em criar Codespace na branch main (pode depender dos limites da conta).
+6. No Codespace, abra o terminal pelo menu ☰ > Terminal > New Terminal.
+7. Envie o ZIP para o Codespace usando o painel de arquivos (Upload Files). Depois extraia-o com:
+   unzip alteracoes_nem_a_pato_qr.zip -d /tmp/patch
+8. Copie os três arquivos para as pastas correspondentes do repositório. Exemplo, se o ZIP estiver na raiz:
+   cp /tmp/patch/index.html .
+   cp /tmp/patch/servidor.py .
+   cp /tmp/patch/tests/test_server_security.py tests/
+9. No terminal, execute:
+   git add index.html servidor.py tests/test_server_security.py
+   git commit -m "Add Nem a Pato QR online player mode"
+   git push origin main
+10. No painel do Render, abra o serviço modobagunca-online e aguarde o deploy. Se não iniciar sozinho, escolha Manual Deploy > Deploy latest commit.
+
+Importante: o conteúdo do ZIP substitui esses arquivos no repositório. Confirme que está no repositório correto antes do passo 8. Se o Codespaces não estiver disponível, não há como enviar o commit local existente diretamente pelo app do GitHub; será necessário um computador ou configurar outra forma de transferir e publicar os arquivos.
