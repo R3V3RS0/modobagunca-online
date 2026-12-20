@@ -1,9 +1,15 @@
-# Blueprint opcional do Render (só use se for por "New + → Blueprint").
-# No caminho manual, estas informações são digitadas na tela do Web Service.
+# Blueprint do Render — Web Service para app + salas WebSocket.
+# Após importar este Blueprint, configure domínio/custom domain se necessário.
 services:
   - type: web
     name: modobagunca-online
     runtime: python
     plan: free
-    buildCommand: pip install -r requirements.txt
-    startCommand: python servidor.py $PORT
+    buildCommand: pip install -r requirements.txt && python -m unittest discover -s tests -v && python -m py_compile servidor.py
+    startCommand: python servidor.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: MBG_CHAVE
+        generateValue: true
+      - key: MBG_TELEMETRIA
+        value: "1"

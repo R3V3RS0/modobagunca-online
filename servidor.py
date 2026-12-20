@@ -20,6 +20,7 @@ import asyncio
 import base64
 import io
 import json
+import html
 import os
 import random
 import secrets
@@ -32,7 +33,8 @@ from pathlib import Path
 from aiohttp import WSMsgType, web
 
 RAIZ = Path(__file__).resolve().parent
-PORTA = int(sys.argv[1]) if len(sys.argv) > 1 else int(os.environ.get("PORT", 8000))
+PORTA = (int(sys.argv[1]) if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1].isdigit()
+         else int(os.environ.get("PORT", 8000)))
 # no Render/Fly/Railway a porta chega na variável PORT — assim funciona com ou sem argumento
 SALAS: dict[str, "Sala"] = {}
 
@@ -288,7 +290,7 @@ def limpa_salas_orfas() -> None:
 
 # --------------------------------------------------------------------- websocket
 async def ws_handler(request: web.Request) -> web.WebSocketResponse:
-    ws = web.WebSocketResponse(heartbeat=25, max_msg_size=8 * 1024 * 1024)
+    ws = web.WebSocketResponse(heartbeat=25, max_msg_size=1024 * 1024)
     await ws.prepare(request)
     cli = Cliente(ws, secrets.token_hex(6))
     sala: Sala | None = None
@@ -302,7 +304,15 @@ async def ws_handler(request: web.Request) -> web.WebSocketResponse:
                 dados = json.loads(msg.data)
             except (ValueError, TypeError):
                 continue
+            if not isinstance(dados, dict):
+                await cli.enviar({"type": "error", "message": "Mensagem inválida."})
+                continue
             tipo = dados.get("type")
+            # Limite adicional por mensagem, abaixo do teto do WebSocket.
+            # Evita que estados enormes sejam replicados para todos os membros.
+            if len(msg.data.encode("utf-8")) > 512 * 1024:
+                await cli.enviar({"type": "error", "message": "Mensagem excede o limite permitido."})
+                continue
 
             # --- v9: comando repetido (toque duplo/retry de rede) não vale duas vezes
             cmd = dados.get("commandId")
@@ -391,6 +401,8 @@ async def ws_handler(request: web.Request) -> web.WebSocketResponse:
                 continue
 
             if tipo == "tel-state":
+                if cli.id != sala.apresentador:
+                    continue
                 sala.tel = dados.get("tel")
                 for outro in list(sala.clientes.values()):
                     if outro.id != cli.id:
@@ -398,6 +410,13 @@ async def ws_handler(request: web.Request) -> web.WebSocketResponse:
                 continue
 
             if tipo == "tel-submit":
+                if cli.papel != "player":
+                    continue
+                image = dados.get("image")
+                text = dados.get("text")
+                if (image is not None and (not isinstance(image, str) or len(image) > 400_000)) or (text is not None and (not isinstance(text, str) or len(text) > 2_000)):
+                    await cli.enviar({"type": "error", "message": "Envio inválido ou grande demais."})
+                    continue
                 for outro in list(sala.clientes.values()):
                     if outro.papel == "presenter":
                         await outro.enviar(
@@ -411,6 +430,8 @@ async def ws_handler(request: web.Request) -> web.WebSocketResponse:
                 continue
 
             if tipo == "pato-state":
+                if cli.id != sala.apresentador:
+                    continue
                 sala.pato = dados.get("pato")
                 for outro in list(sala.clientes.values()):
                     if outro.id != cli.id:
@@ -418,7 +439,9 @@ async def ws_handler(request: web.Request) -> web.WebSocketResponse:
                 continue
 
             if tipo == "ia":
-                # v12: o celular manda o tabuleiro; a TV (papel "tv") só assiste
+                # Apenas o apresentador é autoridade do estado compartilhado.
+                if cli.id != sala.apresentador:
+                    continue
                 sala.ia = dados.get("ia")
                 for outro in list(sala.clientes.values()):
                     if outro.id != cli.id:
@@ -427,6 +450,8 @@ async def ws_handler(request: web.Request) -> web.WebSocketResponse:
 
             if tipo == "manada":
                 # v21: Efeito Manada — pergunta, respostas e resultado vão para todos da sala
+                if cli.id != sala.apresentador:
+                    continue
                 sala.manada = dados.get("manada")
                 for outro in list(sala.clientes.values()):
                     if outro.id != cli.id:
@@ -455,6 +480,12 @@ async def ws_handler(request: web.Request) -> web.WebSocketResponse:
 
 
 # --------------------------------------------------------------------- http
+async def healthz(request: web.Request) -> web.Response:
+    """Health check ligero para el balanceador de Render."""
+    return web.json_response({"ok": True, "service": "modobagunca-online"},
+                             headers={"Cache-Control": "no-store"})
+
+
 async def index(request: web.Request) -> web.StreamResponse:
     return web.FileResponse(RAIZ / "index.html", headers={"Cache-Control": "no-cache"})
 
@@ -802,9 +833,12 @@ async def fb_pagina(request: web.Request) -> web.Response:
         estrelas = "★" * int(it.get("nota") or 0)
         linhas.append(
             "<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
-                it.get("quando", ""), estrelas or "—", it.get("tipo", ""),
-                (it.get("msg") or "").replace("&", "&amp;").replace("<", "&lt;"),
-                (it.get("nome") or "—"), (it.get("jogo", "") + " · " + it.get("versao", ""))))
+                html.escape(str(it.get("quando", "")), quote=True),
+                html.escape(estrelas or "—", quote=True),
+                html.escape(str(it.get("tipo", "")), quote=True),
+                html.escape(str(it.get("msg") or ""), quote=True),
+                html.escape(str(it.get("nome") or "—"), quote=True),
+                html.escape(str(it.get("jogo", "") + " · " + it.get("versao", "")), quote=True)))
     corpo = f"""<!doctype html><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Feedbacks — Modo Bagunça</title>
@@ -816,7 +850,12 @@ th{{color:#b4a9e0;font-size:11px;text-transform:uppercase}}</style>
 <p style="color:#b4a9e0">Pasta: dados/feedback/ · gere o .csv abrindo <code>/feedback.csv?chave=…</code></p>
 <table><tr><th>quando</th><th>nota</th><th>tipo</th><th>mensagem</th><th>nome</th><th>jogo · versão</th></tr>
 {''.join(linhas) or '<tr><td colspan=6>Nada ainda.</td></tr>'}</table>"""
-    return web.Response(text=corpo, content_type="text/html")
+    return web.Response(text=corpo, content_type="text/html", headers={
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer",
+        "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'",
+    })
 
 
 async def fb_csv(request: web.Request) -> web.Response:
@@ -837,6 +876,7 @@ async def fb_csv(request: web.Request) -> web.Response:
 def criar_app() -> web.Application:
     app = web.Application()
     app.router.add_get("/", index)
+    app.router.add_get("/healthz", healthz)
     app.router.add_get("/ws", ws_handler)
     app.router.add_get("/ws-config.json", ws_config)
     app.router.add_get("/sw.js", sw_sem_cache)
@@ -849,8 +889,13 @@ def criar_app() -> web.Application:
 
     async def estatico(request: web.Request) -> web.StreamResponse:
         nome = request.match_info["caminho"]
-        alvo = (RAIZ / nome).resolve()
-        if not str(alvo).startswith(str(RAIZ)) or not alvo.is_file():
+        raiz = RAIZ.resolve()
+        alvo = (raiz / nome).resolve()
+        try:
+            alvo.relative_to(raiz)
+        except ValueError:
+            raise web.HTTPNotFound()
+        if not alvo.is_file():
             raise web.HTTPNotFound()
         if alvo.suffix in {".png", ".webp", ".jpg", ".gif", ".woff2"}:
             return web.FileResponse(alvo, headers={"Cache-Control": "public, max-age=86400"})
